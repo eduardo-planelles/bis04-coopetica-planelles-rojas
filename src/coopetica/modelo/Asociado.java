@@ -47,4 +47,15 @@ public class Asociado {
     public String toString() {
         return "Asociado{" + "cedula=" + cedula + ", nombre=" + nombre + ", saldoAportes=" + saldoAportes + '}';
     }
+    
+    
+       public void depositarAporte(double monto){// trows MontoInvalidoException, SaldoInsuficienteException{
+// suma el monto al saldo de aportes; si el monto es <= 0 no cambia nada (regla 4)
+// metodo ---> public void depositarAporte(double monto) throws MontoInvalidoException
+
+// resta el monto del saldo; el saldo nunca queda negativo
+//   monto <= 0      -> MontoInvalidoException
+//   monto > saldo   -> SaldoInsuficienteException(saldoAportes, monto)
+//   si hay error, el saldo queda igual   
+   }
 }
