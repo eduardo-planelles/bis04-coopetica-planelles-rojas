@@ -14,6 +14,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Eduardo Planelles
+ */
 public class AsociadoArchivoDAO {
 
     public String nombreArchivo = "datos/asociados.txt";
