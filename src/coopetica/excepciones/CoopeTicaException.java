@@ -6,13 +6,10 @@ package coopetica.excepciones;
 
 /**
  *
- * @author EDUARDOJOSEPLANELLES
+ * @author Eduardo Planelles
  */
 public class CoopeTicaException extends Exception {
 
-    /**
-     * @param mensaje explicacion del error para el usuario
-     */
     public CoopeTicaException(String mensaje) {
         super(mensaje);
     }

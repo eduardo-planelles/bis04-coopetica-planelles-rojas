@@ -6,10 +6,13 @@ package coopetica.logica;
 
 import coopetica.datos.AsociadoArchivoDAO;
 import coopetica.datos.CuentaMemoriaDAO;
+import coopetica.datos.SucursalArchivoDAO;
 import coopetica.modelo.Asociado;
 import coopetica.modelo.Cuenta;
 import coopetica.modelo.CuentaAhorro;
 import coopetica.modelo.CuentaCorriente;
+import coopetica.modelo.Sucursal;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import org.junit.After;
@@ -45,12 +48,15 @@ public class CuentaServicioTest {
 
     @Before
     public void setUp() throws IOException {
-        // Asociados en un archivo temporal y cuentas en memoria
-        AsociadoArchivoDAO daoAsociados = new AsociadoArchivoDAO();
-        daoAsociados.nombreArchivo = carpeta.newFile("asociados.txt").getPath();
-        AsociadoServicio asociados = new AsociadoServicio(daoAsociados);
-        asociados.registrar(new Asociado("118450236", "Juana Pereira Gomez", 350000.0));
-        asociados.registrar(new Asociado("206730415", "Jose Luis Perez", 128500.0));
+        SucursalArchivoDAO daoSucursales = new SucursalArchivoDAO(new File(carpeta.getRoot(), "sucursales.txt").getPath());
+        SucursalServicio sucursales = new SucursalServicio(daoSucursales);
+        Sucursal central = new Sucursal("S01", "San Jose Central");
+        sucursales.registrar(central);
+
+        AsociadoArchivoDAO daoAsociados = new AsociadoArchivoDAO(new File(carpeta.getRoot(), "asociados.txt").getPath(), daoSucursales);
+        AsociadoServicio asociados = new AsociadoServicio(daoAsociados, sucursales);
+        asociados.registrar(new Asociado("118450236", "1001", "Juana Pereira Gomez", central, 350000.0));
+        asociados.registrar(new Asociado("206730415", "1002", "Jose Luis Perez", central, 128500.0));
 
         CuentaMemoriaDAO repositorio = new CuentaMemoriaDAO();
         ArrayList<Cuenta> cuentas = new ArrayList<>();

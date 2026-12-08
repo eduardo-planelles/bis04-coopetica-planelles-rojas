@@ -1,0 +1,3 @@
+S01,San Jose Central
+S02,Heredia
+S03,Cartago

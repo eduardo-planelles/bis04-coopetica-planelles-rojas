@@ -6,14 +6,11 @@ package coopetica.excepciones;
 
 /**
  *
- * @author EDUARDOJOSEPLANELLES
+ * @author Eduardo Planelles
  */
 public class MontoInvalidoException extends CoopeTicaException {
 
-    public void depositarAporte(double monto) throws MontoInvalidoException {
-        if (!Double.isFinite(monto) || monto <= 0) {
-            throw new MontoInvalidoException("El monto debe ser mayor a cero");
-        }
-
+    public MontoInvalidoException(String mensaje) {
+        super(mensaje);
     }
 }

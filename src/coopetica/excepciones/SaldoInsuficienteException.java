@@ -6,9 +6,9 @@ package coopetica.excepciones;
 
 /**
  *
- * @author EDUARDOJOSEPLANELLES
+ * @author Eduardo Planelles
  */
-public class SaldoInsuficienteException  extends CoopeTicaException {
+public class SaldoInsuficienteException extends CoopeTicaException {
 
     public SaldoInsuficienteException(String mensaje) {
         super(mensaje);

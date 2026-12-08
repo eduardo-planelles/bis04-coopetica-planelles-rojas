@@ -25,7 +25,7 @@ public class CuentaArchivoDAO implements RepositorioCuentas {
     private final String nombreArchivo;
 
     public CuentaArchivoDAO() throws IOException {
-        this("datos/cuentas.txt");
+        this(GestorPersistencia.getInstancia().getRuta(GestorPersistencia.CUENTAS));
     }
 
     public CuentaArchivoDAO(Path ruta) throws IOException {
@@ -34,14 +34,7 @@ public class CuentaArchivoDAO implements RepositorioCuentas {
 
     public CuentaArchivoDAO(String nombreArchivo) throws IOException {
         this.nombreArchivo = nombreArchivo;
-        File archivo = new File(nombreArchivo);
-        File carpeta = archivo.getAbsoluteFile().getParentFile();
-        if (!carpeta.exists()) {
-            carpeta.mkdirs();
-        }
-        if (!archivo.exists()) {
-            archivo.createNewFile();
-        }
+        GestorPersistencia.getInstancia().prepararArchivo(nombreArchivo);
     }
 
     @Override
