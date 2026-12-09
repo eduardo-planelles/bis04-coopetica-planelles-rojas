@@ -93,6 +93,17 @@ public class AsociadoServicioTest {
     }
 
     /**
+     * Test of siguienteNumero method, of class AsociadoServicio.
+     */
+    @Test
+    public void testSiguienteNumero() throws Exception {
+        System.out.println("siguienteNumero");
+        assertEquals("1003", instance.siguienteNumero());
+        instance.registrar(new Asociado("301220788", "1010", "Jaime Soto Vega", central, 75000.0));
+        assertEquals("1011", instance.siguienteNumero());
+    }
+
+    /**
      * La cedula no se puede repetir.
      */
     @Test

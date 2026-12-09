@@ -46,6 +46,16 @@ public class PrestamoServicio {
         return activos;
     }
 
+    public ArrayList<Prestamo> listarPorAsociado(String cedula) throws IOException {
+        ArrayList<Prestamo> propios = new ArrayList<>();
+        for (Prestamo p : dao.listar()) {
+            if (p.getCedulaAsociado().equals(cedula)) {
+                propios.add(p);
+            }
+        }
+        return propios;
+    }
+
     public Prestamo buscar(String numero) throws IOException {
         for (Prestamo p : dao.listar()) {
             if (p.getNumero().equals(numero)) {
@@ -127,6 +137,19 @@ public class PrestamoServicio {
     public void anular(String numeroPrestamo) throws IOException, CoopeTicaException {
         ArrayList<Prestamo> prestamos = dao.listar();
         buscarEn(prestamos, numeroPrestamo).anular();
+        dao.guardarTodos(prestamos);
+    }
+
+    public void activar(String numeroPrestamo) throws IOException, CoopeTicaException {
+        ArrayList<Prestamo> prestamos = dao.listar();
+        Prestamo prestamo = buscarEn(prestamos, numeroPrestamo);
+        for (Prestamo p : prestamos) {
+            if (p.estaActivo() && p.getCedulaAsociado().equals(prestamo.getCedulaAsociado())) {
+                throw new PrestamoActivoException("El asociado " + p.getCedulaAsociado() + " ya tiene el prestamo activo "
+                        + p.getNumero() + "; no se puede activar " + numeroPrestamo + ".");
+            }
+        }
+        prestamo.activar();
         dao.guardarTodos(prestamos);
     }
 

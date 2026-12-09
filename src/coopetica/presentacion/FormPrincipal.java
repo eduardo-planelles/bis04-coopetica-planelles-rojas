@@ -4,19 +4,53 @@
  */
 package coopetica.presentacion;
 
+import coopetica.datos.AsociadoArchivoDAO;
+import coopetica.datos.CuentaArchivoDAO;
+import coopetica.datos.GestorPersistencia;
+import coopetica.datos.ParametrosArchivoDAO;
+import coopetica.datos.PrestamoArchivoDAO;
+import coopetica.datos.SucursalArchivoDAO;
+import coopetica.logica.AsociadoServicio;
+import coopetica.logica.CuentaServicio;
+import coopetica.logica.ParametroServicio;
+import coopetica.logica.PrestamoServicio;
+import coopetica.logica.ReporteServicio;
+import coopetica.logica.SucursalServicio;
+import java.io.IOException;
+
 /**
  *
- * @author EDUARDOJOSEPLANELLES
+ * @author Eduardo Planelles
  */
 public class FormPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPrincipal.class.getName());
+
+    private PanelReportes panelReportes;
 
     /**
      * Creates new form FormPrincipal
      */
     public FormPrincipal() {
         initComponents();
+        try {
+            GestorPersistencia.getInstancia().prepararArchivos();
+            SucursalArchivoDAO daoSucursales = new SucursalArchivoDAO();
+            SucursalServicio sucursales = new SucursalServicio(daoSucursales);
+            AsociadoServicio asociados = new AsociadoServicio(new AsociadoArchivoDAO(daoSucursales), sucursales);
+            ParametroServicio parametros = new ParametroServicio(new ParametrosArchivoDAO());
+            tabbedModulos.addTab("Sucursales", new PanelSucursales(sucursales));
+            tabbedModulos.addTab("Asociados", new PanelAsociados(asociados, sucursales));
+            CuentaServicio cuentas = new CuentaServicio(new CuentaArchivoDAO(), asociados);
+            PrestamoServicio prestamos = new PrestamoServicio(new PrestamoArchivoDAO(), asociados);
+            tabbedModulos.addTab("Cuentas", new PanelCuentas(cuentas, asociados, parametros));
+            tabbedModulos.addTab("Prestamos", new PanelPrestamos(prestamos, asociados, parametros));
+            panelReportes = new PanelReportes(new ReporteServicio(sucursales, asociados, cuentas, prestamos));
+            tabbedModulos.addTab("Reportes", panelReportes);
+            tabbedModulos.addTab("Parametros", new PanelParametros(parametros));
+        } catch (IOException e) {
+            Pantalla.error(this, "No se pudieron preparar los archivos de datos: " + e.getMessage());
+        }
     }
 
     /**
@@ -37,42 +71,85 @@ public class FormPrincipal extends javax.swing.JFrame {
         menuItemAsociados = new javax.swing.JMenuItem();
         menuItemCuentas = new javax.swing.JMenuItem();
         menuItemPrestamos = new javax.swing.JMenuItem();
+        menuReportes = new javax.swing.JMenu();
+        menuItemReporteSucursales = new javax.swing.JMenuItem();
+        menuItemReporteAsociados = new javax.swing.JMenuItem();
+        menuItemReporteCuentas = new javax.swing.JMenuItem();
+        menuItemReportePrestamos = new javax.swing.JMenuItem();
+        menuItemReporteDeudas = new javax.swing.JMenuItem();
+        menuParametros = new javax.swing.JMenu();
+        menuItemParametros = new javax.swing.JMenuItem();
         menuAyuda = new javax.swing.JMenu();
         menuItemAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("CoopeTica - Sistema de la cooperativa");
-        setPreferredSize(new java.awt.Dimension(892, 638));
+        setPreferredSize(new java.awt.Dimension(920, 750));
+
+        tabbedModulos.addChangeListener(this::tabbedModulosStateChanged);
 
         menuBar.setMaximumSize(new java.awt.Dimension(140, 32768));
         menuBar.setMinimumSize(new java.awt.Dimension(140, 23));
 
-        menuArchivo.setText("File");
+        menuArchivo.setText("Archivo");
 
-        menuItemSalir.setLabel("Salir");
+        menuItemSalir.setText("Salir");
+        menuItemSalir.addActionListener(this::menuItemSalirActionPerformed);
         menuArchivo.add(menuItemSalir);
 
         menuBar.add(menuArchivo);
 
-        menuVer.setLabel("Ver");
+        menuVer.setText("Ver");
 
         menuItemSucursales.setText("Sucursales");
+        menuItemSucursales.addActionListener(this::menuItemSucursalesActionPerformed);
         menuVer.add(menuItemSucursales);
-        menuItemSucursales.getAccessibleContext().setAccessibleName("Sucursales");
 
         menuItemAsociados.setText("Asociados");
         menuItemAsociados.addActionListener(this::menuItemAsociadosActionPerformed);
         menuVer.add(menuItemAsociados);
-        menuItemAsociados.getAccessibleContext().setAccessibleName("Asociados");
 
         menuItemCuentas.setText("Cuentas");
         menuItemCuentas.addActionListener(this::menuItemCuentasActionPerformed);
         menuVer.add(menuItemCuentas);
 
         menuItemPrestamos.setText("Prestamos");
+        menuItemPrestamos.addActionListener(this::menuItemPrestamosActionPerformed);
         menuVer.add(menuItemPrestamos);
 
         menuBar.add(menuVer);
+
+        menuReportes.setText("Reportes");
+
+        menuItemReporteSucursales.setText("Sucursales");
+        menuItemReporteSucursales.addActionListener(this::menuItemReporteSucursalesActionPerformed);
+        menuReportes.add(menuItemReporteSucursales);
+
+        menuItemReporteAsociados.setText("Asociados por sucursal");
+        menuItemReporteAsociados.addActionListener(this::menuItemReporteAsociadosActionPerformed);
+        menuReportes.add(menuItemReporteAsociados);
+
+        menuItemReporteCuentas.setText("Cuentas de ahorro y corrientes");
+        menuItemReporteCuentas.addActionListener(this::menuItemReporteCuentasActionPerformed);
+        menuReportes.add(menuItemReporteCuentas);
+
+        menuItemReportePrestamos.setText("Prestamos activos");
+        menuItemReportePrestamos.addActionListener(this::menuItemReportePrestamosActionPerformed);
+        menuReportes.add(menuItemReportePrestamos);
+
+        menuItemReporteDeudas.setText("Deudas por asociado");
+        menuItemReporteDeudas.addActionListener(this::menuItemReporteDeudasActionPerformed);
+        menuReportes.add(menuItemReporteDeudas);
+
+        menuBar.add(menuReportes);
+
+        menuParametros.setText("Parametros");
+
+        menuItemParametros.setText("Parametros del sistema");
+        menuItemParametros.addActionListener(this::menuItemParametrosActionPerformed);
+        menuParametros.add(menuItemParametros);
+
+        menuBar.add(menuParametros);
 
         menuAyuda.setText("Ayuda");
 
@@ -107,15 +184,80 @@ public class FormPrincipal extends javax.swing.JFrame {
 
     private void menuItemAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemAcercaDeActionPerformed
         // TODO add your handling code here:
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "CoopeTica - Sistema de la cooperativa\nCarpeta de datos: "
+                + GestorPersistencia.getInstancia().getCarpeta().getAbsolutePath(),
+                "Acerca de", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_menuItemAcercaDeActionPerformed
 
     private void menuItemAsociadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemAsociadosActionPerformed
         // TODO add your handling code here:
+        tabbedModulos.setSelectedIndex(1);
     }//GEN-LAST:event_menuItemAsociadosActionPerformed
 
     private void menuItemCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemCuentasActionPerformed
         // TODO add your handling code here:
+        tabbedModulos.setSelectedIndex(2);
     }//GEN-LAST:event_menuItemCuentasActionPerformed
+
+    private void menuItemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemSalirActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_menuItemSalirActionPerformed
+
+    private void menuItemSucursalesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemSucursalesActionPerformed
+        // TODO add your handling code here:
+        tabbedModulos.setSelectedIndex(0);
+    }//GEN-LAST:event_menuItemSucursalesActionPerformed
+
+    private void menuItemPrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemPrestamosActionPerformed
+        // TODO add your handling code here:
+        tabbedModulos.setSelectedIndex(3);
+    }//GEN-LAST:event_menuItemPrestamosActionPerformed
+
+    private void tabbedModulosStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_tabbedModulosStateChanged
+        // TODO add your handling code here:
+        if (tabbedModulos.getSelectedComponent() instanceof Refrescable panel) {
+            panel.cargar();
+        }
+    }//GEN-LAST:event_tabbedModulosStateChanged
+
+    private void menuItemParametrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemParametrosActionPerformed
+        // TODO add your handling code here:
+        tabbedModulos.setSelectedIndex(5);
+    }//GEN-LAST:event_menuItemParametrosActionPerformed
+
+    private void menuItemReporteSucursalesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteSucursalesActionPerformed
+        // TODO add your handling code here:
+        mostrarReporte(PanelReportes.SUCURSALES);
+    }//GEN-LAST:event_menuItemReporteSucursalesActionPerformed
+
+    private void menuItemReporteAsociadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteAsociadosActionPerformed
+        // TODO add your handling code here:
+        mostrarReporte(PanelReportes.ASOCIADOS_POR_SUCURSAL);
+    }//GEN-LAST:event_menuItemReporteAsociadosActionPerformed
+
+    private void menuItemReporteCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteCuentasActionPerformed
+        // TODO add your handling code here:
+        mostrarReporte(PanelReportes.CUENTAS);
+    }//GEN-LAST:event_menuItemReporteCuentasActionPerformed
+
+    private void menuItemReportePrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReportePrestamosActionPerformed
+        // TODO add your handling code here:
+        mostrarReporte(PanelReportes.PRESTAMOS_ACTIVOS);
+    }//GEN-LAST:event_menuItemReportePrestamosActionPerformed
+
+    private void menuItemReporteDeudasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteDeudasActionPerformed
+        // TODO add your handling code here:
+        mostrarReporte(PanelReportes.DEUDAS_POR_ASOCIADO);
+    }//GEN-LAST:event_menuItemReporteDeudasActionPerformed
+
+    private void mostrarReporte(int tipo) {
+        if (panelReportes != null) {
+            tabbedModulos.setSelectedComponent(panelReportes);
+            panelReportes.mostrarReporte(tipo);
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -149,9 +291,17 @@ public class FormPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem menuItemAcercaDe;
     private javax.swing.JMenuItem menuItemAsociados;
     private javax.swing.JMenuItem menuItemCuentas;
+    private javax.swing.JMenuItem menuItemParametros;
     private javax.swing.JMenuItem menuItemPrestamos;
+    private javax.swing.JMenuItem menuItemReporteAsociados;
+    private javax.swing.JMenuItem menuItemReporteCuentas;
+    private javax.swing.JMenuItem menuItemReporteDeudas;
+    private javax.swing.JMenuItem menuItemReportePrestamos;
+    private javax.swing.JMenuItem menuItemReporteSucursales;
     private javax.swing.JMenuItem menuItemSalir;
     private javax.swing.JMenuItem menuItemSucursales;
+    private javax.swing.JMenu menuParametros;
+    private javax.swing.JMenu menuReportes;
     private javax.swing.JMenu menuVer;
     private javax.swing.JTabbedPane tabbedModulos;
     // End of variables declaration//GEN-END:variables

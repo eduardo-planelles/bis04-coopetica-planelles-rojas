@@ -38,6 +38,20 @@ public class SucursalServicio {
         return "OK";
     }
 
+    public String modificar(Sucursal s) throws IOException {
+        if (s == null) {
+            throw new IllegalArgumentException("La sucursal es obligatoria");
+        }
+        ArrayList<Sucursal> lista = dao.listar();
+        int posicion = lista.indexOf(s);
+        if (posicion < 0) {
+            throw new IllegalArgumentException("No existe una sucursal con el codigo " + s.getCodigo());
+        }
+        lista.set(posicion, s);
+        dao.guardarTodas(lista);
+        return "OK";
+    }
+
     public Sucursal buscar(String codigo) throws IOException {
         for (Sucursal s : dao.listar()) {
             if (s.getCodigo().equalsIgnoreCase(codigo)) {

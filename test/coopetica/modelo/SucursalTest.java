@@ -97,6 +97,18 @@ public class SucursalTest {
     }
 
     /**
+     * Test of isActivo and setActivo methods, of class Sucursal.
+     */
+    @Test
+    public void testActivo() {
+        System.out.println("activo");
+        assertTrue(instance.isActivo());
+        instance.setActivo(false);
+        assertFalse(instance.isActivo());
+        assertFalse(new Sucursal("S02", "Heredia", false).isActivo());
+    }
+
+    /**
      * Test of toString method, of class Sucursal.
      */
     @Test

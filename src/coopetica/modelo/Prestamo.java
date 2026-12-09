@@ -142,6 +142,21 @@ public class Prestamo {
         estado = EstadoPrestamo.ANULADO;
     }
 
+    public void activar() throws CoopeTicaException {
+        if (estado != EstadoPrestamo.ANULADO) {
+            throw new CoopeTicaException("Solo se puede activar un prestamo anulado; " + numero + " esta " + estado + ".");
+        }
+        for (Cuota c : cuotas) {
+            if (c.getEstado() == EstadoCuota.ANULADA) {
+                c.reactivar();
+            }
+        }
+        estado = EstadoPrestamo.ACTIVO;
+        if (cantidadCuotas(EstadoCuota.PENDIENTE) == 0) {
+            estado = EstadoPrestamo.PAGADO;
+        }
+    }
+
     public int cantidadCuotas(EstadoCuota estadoCuota) {
         int cantidad = 0;
         for (Cuota c : cuotas) {

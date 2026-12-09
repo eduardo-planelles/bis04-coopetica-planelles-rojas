@@ -83,6 +83,22 @@ public class AsociadoServicio {
         return null;
     }
 
+    public String siguienteNumero() throws IOException {
+        int mayor = 1000;
+        for (Asociado a : dao.listar()) {
+            try {
+                int numero = Integer.parseInt(a.getNumeroAsociado());
+                if (numero > mayor) {
+                    mayor = numero;
+                }
+            } catch (NumberFormatException e) {
+                // un numero con otro formato no cuenta para el consecutivo
+            }
+        }
+        mayor++;
+        return String.valueOf(mayor);
+    }
+
     public boolean existe(String cedula) throws IOException {
         return buscarPorCedula(cedula) != null;
     }

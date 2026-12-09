@@ -193,6 +193,32 @@ public class PrestamoServicioTest {
     }
 
     /**
+     * Test of activar method, of class PrestamoServicio.
+     */
+    @Test
+    public void testActivar() throws Exception {
+        System.out.println("activar");
+        instance.solicitar("206730415", 1200000.0, 12, 0.12, FECHA);
+        assertThrows(CoopeTicaException.class, () -> instance.activar("P-0001"));
+        instance.pagarCuota("P-0001", 1);
+        instance.anular("P-0001");
+        instance.activar("P-0001");
+
+        Prestamo p = instance.buscar("P-0001");
+        assertEquals(EstadoPrestamo.ACTIVO, p.getEstado());
+        assertEquals(1, p.cantidadCuotas(EstadoCuota.PAGADA));
+        assertEquals(11, p.cantidadCuotas(EstadoCuota.PENDIENTE));
+        assertEquals("P-0001", instance.buscarActivo("206730415").getNumero());
+
+        instance.anular("P-0001");
+        instance.solicitar("206730415", 500000.0, 12, 0.12, FECHA);
+        PrestamoActivoException e = assertThrows(PrestamoActivoException.class, () -> instance.activar("P-0001"));
+        assertEquals("El asociado 206730415 ya tiene el prestamo activo P-0002; no se puede activar P-0001.", e.getMessage());
+        assertEquals(EstadoPrestamo.ANULADO, instance.buscar("P-0001").getEstado());
+        assertThrows(CoopeTicaException.class, () -> instance.activar("P-0099"));
+    }
+
+    /**
      * Test of listarActivos method, of class PrestamoServicio.
      */
     @Test
@@ -204,6 +230,23 @@ public class PrestamoServicioTest {
         ArrayList<Prestamo> activos = instance.listarActivos();
         assertEquals(1, activos.size());
         assertEquals("P-0001", activos.get(0).getNumero());
+    }
+
+    /**
+     * Test of listarPorAsociado method, of class PrestamoServicio.
+     */
+    @Test
+    public void testListarPorAsociado() throws Exception {
+        System.out.println("listarPorAsociado");
+        instance.solicitar("206730415", 1200000.0, 12, 0.12, FECHA);
+        instance.anular("P-0001");
+        instance.solicitar("118450236", 600000.0, 12, 0.12, FECHA);
+        instance.solicitar("206730415", 500000.0, 12, 0.12, FECHA);
+        ArrayList<Prestamo> propios = instance.listarPorAsociado("206730415");
+        assertEquals(2, propios.size());
+        assertEquals("P-0001", propios.get(0).getNumero());
+        assertEquals("P-0003", propios.get(1).getNumero());
+        assertTrue(instance.listarPorAsociado("999999999").isEmpty());
     }
 
     /**

@@ -82,7 +82,7 @@ public class GestorPersistenciaTest {
         instance.prepararArchivos();
 
         assertTrue(datos.isDirectory());
-        String[] archivos = {"sucursales.txt", "asociados.txt", "cuentas.txt", "prestamos.txt", "cuotas.txt"};
+        String[] archivos = {"sucursales.txt", "asociados.txt", "cuentas.txt", "prestamos.txt", "cuotas.txt", "parametros.txt"};
         for (String nombre : archivos) {
             assertTrue(nombre, new File(datos, nombre).isFile());
         }

@@ -48,6 +48,10 @@ public class Cuota {
         estado = EstadoCuota.ANULADA;
     }
 
+    void reactivar() {
+        estado = EstadoCuota.PENDIENTE;
+    }
+
     @Override
     public String toString() {
         return "Cuota " + numero + " - " + monto + " - vence " + fechaVencimiento + " - " + estado;

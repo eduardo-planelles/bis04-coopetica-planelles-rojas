@@ -176,6 +176,25 @@ public class PrestamoTest {
     }
 
     /**
+     * Test of activar method, of class Prestamo.
+     */
+    @Test
+    public void testActivar() throws Exception {
+        System.out.println("activar");
+        CoopeTicaException e = assertThrows(CoopeTicaException.class, () -> instance.activar());
+        assertTrue(e.getMessage().startsWith("Solo se puede activar un prestamo anulado"));
+        instance.pagarCuota(1);
+        instance.anular();
+        instance.activar();
+        assertEquals(EstadoPrestamo.ACTIVO, instance.getEstado());
+        assertEquals(1, instance.cantidadCuotas(EstadoCuota.PAGADA));
+        assertEquals(11, instance.cantidadCuotas(EstadoCuota.PENDIENTE));
+        assertEquals(0, instance.cantidadCuotas(EstadoCuota.ANULADA));
+        instance.pagarCuota(2);
+        assertEquals(10, instance.cantidadCuotas(EstadoCuota.PENDIENTE));
+    }
+
+    /**
      * El constructor rechaza datos invalidos.
      */
     @Test

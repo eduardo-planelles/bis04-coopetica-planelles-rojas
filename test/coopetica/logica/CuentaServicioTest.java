@@ -100,6 +100,20 @@ public class CuentaServicioTest {
     }
 
     /**
+     * Test of siguienteNumero method, of class CuentaServicio.
+     */
+    @Test
+    public void testSiguienteNumero() throws Exception {
+        System.out.println("siguienteNumero");
+        assertEquals("A-002", instance.siguienteNumero(CuentaServicio.TIPO_AHORRO));
+        assertEquals("C-002", instance.siguienteNumero(CuentaServicio.TIPO_CORRIENTE));
+
+        assertEquals("OK", instance.abrir("A", "A-007", "206730415", "1000", "0.04"));
+        assertEquals("A-008", instance.siguienteNumero(CuentaServicio.TIPO_AHORRO));
+        assertEquals("C-002", instance.siguienteNumero(CuentaServicio.TIPO_CORRIENTE));
+    }
+
+    /**
      * Test of abrir method, of class CuentaServicio.
      */
     @Test
@@ -134,6 +148,10 @@ public class CuentaServicioTest {
                 instance.abrir("A", "A-003", "118450236", "mil", "0.05"));
         assertEquals("El monto inicial no puede ser negativo.",
                 instance.abrir("A", "A-003", "118450236", "-100", "0.05"));
+        assertEquals("La tasa de interes no puede ser negativa.",
+                instance.abrir("A", "A-003", "118450236", "1000", "-0.05"));
+        assertEquals("El limite de sobregiro no puede ser negativo.",
+                instance.abrir("C", "C-003", "118450236", "1000", "-5000"));
         assertEquals("No se puede abrir la cuenta A-003: no existe un asociado con la cedula 999999999.",
                 instance.abrir("A", "A-003", "999999999", "1000", "0.05"));
         assertEquals("Ya existe una cuenta con ese numero.",

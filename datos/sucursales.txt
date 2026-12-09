@@ -1,3 +1,4 @@
-S01,San Jose Central
-S02,Heredia
-S03,Cartago
+S01,San Jose Central,SI
+S02,Heredia,SI
+S03,Cartago,NO
+S04,San Jose San Pedro,SI

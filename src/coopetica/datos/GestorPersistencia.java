@@ -18,6 +18,7 @@ public class GestorPersistencia {
     public static final String CUENTAS = "cuentas.txt";
     public static final String PRESTAMOS = "prestamos.txt";
     public static final String CUOTAS = "cuotas.txt";
+    public static final String PARAMETROS = "parametros.txt";
 
     private static GestorPersistencia instancia;
 
@@ -62,7 +63,7 @@ public class GestorPersistencia {
     }
 
     public void prepararArchivos() throws IOException {
-        String[] archivos = {SUCURSALES, ASOCIADOS, CUENTAS, PRESTAMOS, CUOTAS};
+        String[] archivos = {SUCURSALES, ASOCIADOS, CUENTAS, PRESTAMOS, CUOTAS, PARAMETROS};
         for (String nombre : archivos) {
             prepararArchivo(getRuta(nombre));
         }

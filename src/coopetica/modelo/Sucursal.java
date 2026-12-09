@@ -14,13 +14,19 @@ public class Sucursal {
 
     private final String codigo;
     private String nombre;
+    private boolean activo;
 
     public Sucursal(String codigo, String nombre) {
+        this(codigo, nombre, true);
+    }
+
+    public Sucursal(String codigo, String nombre, boolean activo) {
         if (codigo == null || codigo.isBlank() || codigo.contains(",")) {
             throw new IllegalArgumentException("El codigo de la sucursal es obligatorio y no puede llevar comas.");
         }
         this.codigo = codigo.trim();
         setNombre(nombre);
+        this.activo = activo;
     }
 
     public String getCodigo() {
@@ -36,6 +42,14 @@ public class Sucursal {
             throw new IllegalArgumentException("El nombre de la sucursal es obligatorio y no puede llevar comas.");
         }
         this.nombre = nombre.trim();
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public void setActivo(boolean activo) {
+        this.activo = activo;
     }
 
     @Override

@@ -54,6 +54,25 @@ public class CuentaServicio {
         return null;
     }
 
+    public String siguienteNumero(String tipo) throws IOException {
+        String prefijo = tipo + "-";
+        int mayor = 0;
+        for (Cuenta c : dao.listar()) {
+            String numero = c.getNumero();
+            if (numero.startsWith(prefijo)) {
+                try {
+                    int consecutivo = Integer.parseInt(numero.substring(prefijo.length()));
+                    if (consecutivo > mayor) {
+                        mayor = consecutivo;
+                    }
+                } catch (NumberFormatException e) {
+                    // un numero con otro formato no cuenta para el consecutivo
+                }
+            }
+        }
+        return String.format("%s%03d", prefijo, mayor + 1);
+    }
+
     public String abrir(String tipo, String numero, String cedula, String montoTexto, String extraTexto) throws IOException {
         if (numero.isEmpty() || cedula.isEmpty()) {
             return "El numero de cuenta y la cedula son obligatorios.";
@@ -71,6 +90,12 @@ public class CuentaServicio {
         }
         if (monto < 0) {
             return "El monto inicial no puede ser negativo.";
+        }
+        if (extra < 0) {
+            if (tipo.equals(TIPO_AHORRO)) {
+                return "La tasa de interes no puede ser negativa.";
+            }
+            return "El limite de sobregiro no puede ser negativo.";
         }
 
         String sinRegistro = sinAsociados(cedula);

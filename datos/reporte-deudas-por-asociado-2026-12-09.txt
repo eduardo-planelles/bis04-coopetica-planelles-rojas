@@ -1,0 +1,17 @@
+COOPETICA R.L.
+REPORTE DE DEUDAS Y SALDOS DEL ASOCIADO 118450236
+Generado: 2026-12-09 11:53
+----------------------------------------------------------------------------------------------------
+Asociado 118450236 - Juana Pereira Gomez (numero 1001, sucursal S01)
+   Aportes (capital social)                                             500,000.00
+   Sin cuentas de ahorro ni corrientes
+   Prestamo P-0003 (9 cuotas pendientes, saldo pendiente)                81,000.00
+   DEUDA TOTAL (prestamos + sobregiro)                                   81,000.00
+
+----------------------------------------------------------------------------------------------------
+Asociados: 1
+Total de aportes: 500,000.00
+Total en ahorro: 0.00
+Total en corriente: 0.00
+Deuda total: 81,000.00
+
