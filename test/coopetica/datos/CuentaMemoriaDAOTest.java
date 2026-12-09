@@ -66,7 +66,8 @@ public class CuentaMemoriaDAOTest {
     }
 
     /**
-     * listar entrega copias: cambiar una cuenta de la lista no cambia lo guardado.
+     * listar entrega copias: cambiar una cuenta de la lista no cambia lo
+     * guardado.
      */
     @Test
     public void testListarEntregaCopias() {

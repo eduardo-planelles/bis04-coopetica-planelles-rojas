@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 /**
+ * Lee y guarda los parametros del sistema en el archivo parametros.txt.
  *
  * @author Eduardo Planelles
  */
@@ -24,15 +25,34 @@ public class ParametrosArchivoDAO {
 
     private final String nombreArchivo;
 
+    /**
+     * Usa el archivo de parametros de la carpeta de datos.
+     *
+     * @throws IOException si no se puede crear el archivo
+     */
     public ParametrosArchivoDAO() throws IOException {
         this(GestorPersistencia.getInstancia().getRuta(GestorPersistencia.PARAMETROS));
     }
 
+    /**
+     * Usa el archivo de parametros con ese nombre y lo crea si no existe.
+     *
+     * @param nombreArchivo ruta del archivo
+     * @throws IOException si no se puede crear el archivo
+     */
     public ParametrosArchivoDAO(String nombreArchivo) throws IOException {
         this.nombreArchivo = nombreArchivo;
         GestorPersistencia.getInstancia().prepararArchivo(nombreArchivo);
     }
 
+    /**
+     * Lee el archivo y arma un parametro por linea: tipo, valor y SI o NO
+     * segun este activo.
+     *
+     * @return la lista de parametros
+     * @throws IOException si no se puede leer el archivo o una linea es
+     * invalida
+     */
     public ArrayList<Parametro> listar() throws IOException {
         ArrayList<Parametro> lista = new ArrayList<>();
         try (BufferedReader bR = new BufferedReader(new FileReader(nombreArchivo))) {
@@ -65,6 +85,12 @@ public class ParametrosArchivoDAO {
         return lista;
     }
 
+    /**
+     * Reescribe el archivo con una linea por parametro.
+     *
+     * @param parametros la lista completa de parametros
+     * @throws IOException si no se puede escribir el archivo
+     */
     public void guardarTodos(ArrayList<Parametro> parametros) throws IOException {
         try (BufferedWriter bW = new BufferedWriter(new FileWriter(nombreArchivo))) {
             for (Parametro p : parametros) {

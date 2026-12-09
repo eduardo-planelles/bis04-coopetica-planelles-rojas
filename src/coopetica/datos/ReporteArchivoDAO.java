@@ -22,6 +22,8 @@ public class ReporteArchivoDAO {
      * @param archivo archivo de destino; si ya existe se reemplaza
      * @param contenido texto del reporte
      * @throws IOException si no se puede crear la carpeta o escribir el archivo
+     * @throws IllegalArgumentException si el archivo o el contenido
+     * son null
      */
     public void guardar(File archivo, String contenido) throws IOException {
         if (archivo == null || contenido == null) {

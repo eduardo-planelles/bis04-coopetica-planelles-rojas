@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 /**
+ * Lee y guarda las sucursales en el archivo sucursales.txt.
  *
  * @author Eduardo Planelles
  */
@@ -25,15 +26,34 @@ public class SucursalArchivoDAO {
 
     private final String nombreArchivo;
 
+    /**
+     * Usa el archivo de sucursales de la carpeta de datos.
+     *
+     * @throws IOException si no se puede crear el archivo
+     */
     public SucursalArchivoDAO() throws IOException {
         this(GestorPersistencia.getInstancia().getRuta(GestorPersistencia.SUCURSALES));
     }
 
+    /**
+     * Usa el archivo de sucursales con ese nombre y lo crea si no existe.
+     *
+     * @param nombreArchivo ruta del archivo
+     * @throws IOException si no se puede crear el archivo
+     */
     public SucursalArchivoDAO(String nombreArchivo) throws IOException {
         this.nombreArchivo = nombreArchivo;
         GestorPersistencia.getInstancia().prepararArchivo(nombreArchivo);
     }
 
+    /**
+     * Lee el archivo y arma una sucursal por linea. Si la linea no trae el
+     * campo activo (SI o NO), la sucursal queda activa.
+     *
+     * @return la lista de sucursales
+     * @throws IOException si no se puede leer el archivo o una linea es
+     * invalida
+     */
     public ArrayList<Sucursal> listar() throws IOException {
         ArrayList<Sucursal> lista = new ArrayList<>();
         try (BufferedReader bR = new BufferedReader(new FileReader(nombreArchivo))) {
@@ -68,6 +88,13 @@ public class SucursalArchivoDAO {
         return lista;
     }
 
+    /**
+     * Reescribe el archivo con una linea por sucursal: codigo, nombre y SI o
+     * NO segun este activa.
+     *
+     * @param sucursales la lista completa de sucursales
+     * @throws IOException si no se puede escribir el archivo
+     */
     public void guardarTodas(ArrayList<Sucursal> sucursales) throws IOException {
         try (BufferedWriter bW = new BufferedWriter(new FileWriter(nombreArchivo))) {
             for (Sucursal s : sucursales) {

@@ -75,8 +75,8 @@ public class TasaInteresTest {
     }
 
     /**
-     * Polimorfismo: la misma llamada da resultados distintos segun la clase.
-     * El compuesto siempre cobra mas que el simple con la misma tasa.
+     * Polimorfismo: la misma llamada da resultados distintos segun la clase. El
+     * compuesto siempre cobra mas que el simple con la misma tasa.
      */
     @Test
     public void testPolimorfismo() {

@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 /**
+ * Lee y guarda los parametros del sistema (limite de sobregiro y tasas de
+ * interes), cuidando que cada tipo tenga al menos un valor activo.
  *
  * @author Eduardo Planelles
  */
@@ -23,10 +25,22 @@ public class ParametroServicio {
 
     private final ParametrosArchivoDAO dao;
 
+    /**
+     * Crea el servicio con el archivo de parametros.
+     *
+     * @param dao acceso al archivo de parametros
+     */
     public ParametroServicio(ParametrosArchivoDAO dao) {
         this.dao = dao;
     }
 
+    /**
+     * Devuelve los parametros del archivo. Si un tipo no tiene ningun valor
+     * activo, agrega o reactiva su valor inicial en la lista (sin guardarla).
+     *
+     * @return la lista de parametros
+     * @throws IOException si no se puede leer el archivo
+     */
     public ArrayList<Parametro> listar() throws IOException {
         ArrayList<Parametro> lista = dao.listar();
         asegurarActivo(lista, Parametro.LIMITE_SOBREGIRO, LIMITE_SOBREGIRO_INICIAL);
@@ -36,6 +50,14 @@ public class ParametroServicio {
         return lista;
     }
 
+    /**
+     * Revisa que el tipo tenga un valor activo en la lista; si no, reactiva el
+     * valor inicial o lo agrega.
+     *
+     * @param lista parametros leidos del archivo
+     * @param tipo tipo de parametro a revisar
+     * @param valorInicial valor que se usa si el tipo no tiene ninguno activo
+     */
     private void asegurarActivo(ArrayList<Parametro> lista, String tipo, double valorInicial) {
         for (Parametro p : lista) {
             if (p.getTipo().equals(tipo) && p.isActivo()) {
@@ -51,6 +73,13 @@ public class ParametroServicio {
         }
     }
 
+    /**
+     * Devuelve los valores activos de un tipo de parametro, de menor a mayor.
+     *
+     * @param tipo tipo de parametro
+     * @return la lista de valores activos ordenada
+     * @throws IOException si no se puede leer el archivo
+     */
     public ArrayList<Double> listarValores(String tipo) throws IOException {
         ArrayList<Double> valores = new ArrayList<>();
         for (Parametro p : listar()) {
@@ -62,10 +91,27 @@ public class ParametroServicio {
         return valores;
     }
 
+    /**
+     * Devuelve las tasas activas del tipo de interes (simple o compuesto), de
+     * menor a mayor.
+     *
+     * @param tipoInteres tipo de interes del prestamo
+     * @return la lista de tasas activas ordenada
+     * @throws IOException si no se puede leer el archivo
+     */
     public ArrayList<Double> listarTasas(TasaInteres tipoInteres) throws IOException {
         return listarValores(Parametro.tipoDeTasa(tipoInteres));
     }
 
+    /**
+     * Agrega un parametro nuevo y guarda el archivo.
+     *
+     * @param p parametro nuevo
+     * @return "OK" si se agrego
+     * @throws IOException si no se puede leer o escribir el archivo
+     * @throws IllegalArgumentException si es null o ese valor ya
+     * existe para el tipo
+     */
     public String agregar(Parametro p) throws IOException {
         if (p == null) {
             throw new IllegalArgumentException("El parametro es obligatorio");
@@ -80,6 +126,16 @@ public class ParametroServicio {
         return "OK";
     }
 
+    /**
+     * Cambia un parametro por otro del mismo tipo y guarda el archivo.
+     *
+     * @param original parametro como esta en el archivo
+     * @param nuevo parametro con los datos nuevos
+     * @return "OK" si se modifico
+     * @throws IOException si no se puede leer o escribir el archivo
+     * @throws IllegalArgumentException si el tipo cambia, el
+     * original no existe o el nuevo valor ya esta
+     */
     public String modificar(Parametro original, Parametro nuevo) throws IOException {
         if (original == null || nuevo == null) {
             throw new IllegalArgumentException("El parametro es obligatorio");
@@ -100,6 +156,16 @@ public class ParametroServicio {
         return "OK";
     }
 
+    /**
+     * Guarda la lista en el archivo si el tipo conserva al menos un valor
+     * activo.
+     *
+     * @param lista parametros a guardar
+     * @param tipo tipo de parametro que se cambio
+     * @throws IOException si no se puede escribir el archivo
+     * @throws IllegalArgumentException si no queda ningun valor
+     * activo de ese tipo
+     */
     private void guardar(ArrayList<Parametro> lista, String tipo) throws IOException {
         boolean hayActivo = false;
         String descripcion = "";

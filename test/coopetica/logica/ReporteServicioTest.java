@@ -101,7 +101,8 @@ public class ReporteServicioTest {
     }
 
     /**
-     * Test of reporteAsociadosPorSucursal method, of class ReporteServicio, con una sola sucursal.
+     * Test of reporteAsociadosPorSucursal method, of class ReporteServicio, con
+     * una sola sucursal.
      */
     @Test
     public void testReporteAsociadosDeUnaSucursal() throws Exception {
@@ -166,7 +167,8 @@ public class ReporteServicioTest {
     }
 
     /**
-     * Test of reporteDeudasPorAsociado method, of class ReporteServicio, con todos los asociados.
+     * Test of reporteDeudasPorAsociado method, of class ReporteServicio, con
+     * todos los asociados.
      */
     @Test
     public void testReporteDeudasTodos() throws Exception {
@@ -183,7 +185,8 @@ public class ReporteServicioTest {
     }
 
     /**
-     * Test of reporteDeudasPorAsociado method, of class ReporteServicio, con un solo asociado.
+     * Test of reporteDeudasPorAsociado method, of class ReporteServicio, con un
+     * solo asociado.
      */
     @Test
     public void testReporteDeudasUnAsociado() throws Exception {

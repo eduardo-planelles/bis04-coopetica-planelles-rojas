@@ -10,6 +10,7 @@ import java.io.IOException;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Panel para registrar y modificar las sucursales de la cooperativa.
  *
  * @author Eduardo Planelles
  */
@@ -19,6 +20,8 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelSucursales
+     *
+     * @param servicio servicio de sucursales
      */
     public PanelSucursales(SucursalServicio servicio) {
         this.servicio = servicio;
@@ -153,21 +156,41 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Limpia los campos del formulario.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    /**
+     * Registra la sucursal escrita en el formulario.
+     *
+     * @param evt el evento del boton
+     */
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         // TODO add your handling code here:
         registrar();
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
+    /**
+     * Carga en el formulario la sucursal seleccionada en la tabla.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tableSucursalMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableSucursalMouseClicked
         // TODO add your handling code here:
         seleccionar();
     }//GEN-LAST:event_tableSucursalMouseClicked
 
+    /**
+     * Guarda los cambios de la sucursal cargada en el formulario.
+     *
+     * @param evt el evento del boton
+     */
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
         modificar();
@@ -188,6 +211,9 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextField txNombre;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Carga la tabla con todas las sucursales registradas.
+     */
     @Override
     public void cargar() {
         DefaultTableModel modelo = (DefaultTableModel) tableSucursal.getModel();
@@ -206,6 +232,9 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Registra la sucursal escrita en el formulario y limpia los campos.
+     */
     private void registrar() {
         try {
             Sucursal s = new Sucursal(txCodigo.getText().trim(), txNombre.getText().trim(), cbActivo.getSelectedIndex() == 0);
@@ -220,6 +249,9 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Guarda el nombre y el estado de la sucursal cargada en el formulario.
+     */
     private void modificar() {
         try {
             Sucursal s = new Sucursal(txCodigo.getText().trim(), txNombre.getText().trim(), cbActivo.getSelectedIndex() == 0);
@@ -235,6 +267,10 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Carga en el formulario la sucursal de la fila seleccionada para
+     * modificarla.
+     */
     private void seleccionar() {
         int fila = tableSucursal.getSelectedRow();
         if (fila < 0) {
@@ -258,12 +294,20 @@ public class PanelSucursales extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Habilita el codigo y los botones segun haya una sucursal cargada.
+     *
+     * @param cargada true si hay una sucursal cargada para modificar
+     */
     private void editar(boolean cargada) {
         txCodigo.setEnabled(!cargada);
         btnRegistrar.setEnabled(!cargada);
         btnModificar.setEnabled(cargada);
     }
 
+    /**
+     * Limpia los campos y deja el formulario listo para registrar.
+     */
     private void limpiar() {
         txCodigo.setText("");
         txNombre.setText("");

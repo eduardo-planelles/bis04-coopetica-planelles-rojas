@@ -84,8 +84,7 @@ public class AsociadoArchivoDAOTest {
     }
 
     /**
-     * Una linea incompleta o con una sucursal que no existe detiene la
-     * lectura.
+     * Una linea incompleta o con una sucursal que no existe detiene la lectura.
      */
     @Test
     public void testListarLineaInvalida() throws Exception {

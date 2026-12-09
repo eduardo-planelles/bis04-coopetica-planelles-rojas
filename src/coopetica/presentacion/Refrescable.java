@@ -5,10 +5,15 @@
 package coopetica.presentacion;
 
 /**
+ * Panel que vuelve a cargar sus datos cuando se escoge su pestana en la
+ * ventana principal.
  *
  * @author Eduardo Planelles
  */
 public interface Refrescable {
 
+    /**
+     * Vuelve a leer los datos y los muestra en el panel.
+     */
     void cargar();
 }

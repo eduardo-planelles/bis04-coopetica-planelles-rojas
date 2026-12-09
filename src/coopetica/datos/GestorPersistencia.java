@@ -8,6 +8,8 @@ import java.io.File;
 import java.io.IOException;
 
 /**
+ * Guarda la carpeta de datos y los nombres de los archivos de texto del
+ * sistema; hay una sola instancia.
  *
  * @author Eduardo Planelles
  */
@@ -24,10 +26,18 @@ public class GestorPersistencia {
 
     private File carpeta;
 
+    /**
+     * Crea el gestor con la carpeta "datos" por defecto.
+     */
     private GestorPersistencia() {
         carpeta = new File("datos");
     }
 
+    /**
+     * Devuelve la unica instancia del gestor; la crea la primera vez.
+     *
+     * @return la instancia del gestor
+     */
     public static GestorPersistencia getInstancia() {
         if (instancia == null) {
             instancia = new GestorPersistencia();
@@ -35,10 +45,21 @@ public class GestorPersistencia {
         return instancia;
     }
 
+    /**
+     * Devuelve la carpeta donde se guardan los archivos de datos.
+     *
+     * @return la carpeta de datos
+     */
     public File getCarpeta() {
         return carpeta;
     }
 
+    /**
+     * Cambia la carpeta donde se guardan los archivos de datos.
+     *
+     * @param carpeta la carpeta nueva; no puede ser null
+     * @throws IllegalArgumentException si la carpeta es null
+     */
     public void setCarpeta(File carpeta) {
         if (carpeta == null) {
             throw new IllegalArgumentException("La carpeta de datos es obligatoria.");
@@ -46,10 +67,23 @@ public class GestorPersistencia {
         this.carpeta = carpeta;
     }
 
+    /**
+     * Arma la ruta de un archivo dentro de la carpeta de datos.
+     *
+     * @param nombreArchivo nombre del archivo, por ejemplo CUENTAS
+     * @return la ruta del archivo dentro de la carpeta
+     */
     public String getRuta(String nombreArchivo) {
         return new File(carpeta, nombreArchivo).getPath();
     }
 
+    /**
+     * Crea la carpeta y el archivo si todavia no existen.
+     *
+     * @param ruta ruta del archivo
+     * @return el archivo listo para leer o escribir
+     * @throws IOException si no se puede crear la carpeta o el archivo
+     */
     public File prepararArchivo(String ruta) throws IOException {
         File archivo = new File(ruta);
         File padre = archivo.getAbsoluteFile().getParentFile();
@@ -62,6 +96,11 @@ public class GestorPersistencia {
         return archivo;
     }
 
+    /**
+     * Crea los seis archivos de datos que falten en la carpeta.
+     *
+     * @throws IOException si no se puede crear alguno de los archivos
+     */
     public void prepararArchivos() throws IOException {
         String[] archivos = {SUCURSALES, ASOCIADOS, CUENTAS, PRESTAMOS, CUOTAS, PARAMETROS};
         for (String nombre : archivos) {

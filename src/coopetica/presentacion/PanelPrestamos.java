@@ -23,6 +23,8 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pestana de prestamos: solicita prestamos para los asociados, muestra sus
+ * cuotas y registra los pagos, las anulaciones y las activaciones.
  *
  * @author Eduardo Planelles
  */
@@ -38,6 +40,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelPrestamos
+     *
+     * @param servicio servicio de prestamos
+     * @param asociados servicio de asociados, para buscar por cedula
+     * @param parametros servicio de parametros, para las tasas de interes
      */
     public PanelPrestamos(PrestamoServicio servicio, AsociadoServicio asociados, ParametroServicio parametros) {
         this.servicio = servicio;
@@ -257,41 +263,81 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Paga la cuota seleccionada o, si no hay ninguna, la siguiente pendiente.
+     *
+     * @param evt el evento del boton
+     */
     private void btnPagarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarActionPerformed
         // TODO add your handling code here:
         pagar();
     }//GEN-LAST:event_btnPagarActionPerformed
 
+    /**
+     * Solicita un prestamo nuevo para el asociado buscado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnSolicitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSolicitarActionPerformed
         // TODO add your handling code here:
         solicitar();
     }//GEN-LAST:event_btnSolicitarActionPerformed
 
+    /**
+     * Anula el prestamo seleccionado, despues de confirmarlo.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAnularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnularActionPerformed
         // TODO add your handling code here:
         anular();
     }//GEN-LAST:event_btnAnularActionPerformed
 
+    /**
+     * Limpia el formulario y vuelve a mostrar todos los prestamos.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    /**
+     * Muestra los datos y las cuotas del prestamo escogido en la tabla.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tablePrestamoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablePrestamoMouseClicked
         // TODO add your handling code here:
         seleccionar();
     }//GEN-LAST:event_tablePrestamoMouseClicked
 
+    /**
+     * Busca al asociado por la cedula digitada y muestra sus prestamos.
+     *
+     * @param evt el evento del boton
+     */
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
         buscar();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    /**
+     * Carga las tasas activas del tipo de interes elegido.
+     *
+     * @param evt el evento del combo
+     */
     private void cbInteresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbInteresActionPerformed
         // TODO add your handling code here:
         cargarTasas();
     }//GEN-LAST:event_cbInteresActionPerformed
 
+    /**
+     * Activa de nuevo el prestamo seleccionado, despues de confirmarlo.
+     *
+     * @param evt el evento del boton
+     */
     private void btnActivarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActivarActionPerformed
         // TODO add your handling code here:
         activar();
@@ -323,6 +369,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextField txMonto;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Carga la tabla con todos los prestamos o solo con los del asociado
+     * buscado, y actualiza las cuotas y el combo de tasas.
+     */
     @Override
     public void cargar() {
         DefaultTableModel modelo = (DefaultTableModel) tablePrestamo.getModel();
@@ -362,6 +412,11 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Devuelve el tipo de interes elegido en el combo.
+     *
+     * @return el interes simple o el compuesto
+     */
     private TasaInteres tipoElegido() {
         if (cbInteres.getSelectedIndex() == 1) {
             return new InteresCompuesto();
@@ -369,6 +424,9 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         return new InteresSimple();
     }
 
+    /**
+     * Carga en el combo las tasas activas del tipo de interes elegido.
+     */
     private void cargarTasas() {
         Object anterior = cbTasa.getSelectedItem();
         cbTasa.removeAllItems();
@@ -386,6 +444,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Busca al asociado por la cedula digitada y muestra solo sus prestamos.
+     * Si no existe, avisa que primero hay que registrarlo.
+     */
     private void buscar() {
         String cedula = txCedula.getText().trim();
         if (cedula.isEmpty()) {
@@ -419,6 +481,13 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Busca al asociado, lo deja como el actual y muestra su nombre.
+     *
+     * @param cedula la cedula del asociado
+     * @return el asociado, o null si no existe
+     * @throws IOException si no se puede leer el archivo de asociados
+     */
     private Asociado elegirAsociado(String cedula) throws IOException {
         Asociado asociado = asociados.buscarPorCedula(cedula);
         if (asociado == null) {
@@ -431,6 +500,9 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         return asociado;
     }
 
+    /**
+     * Muestra los datos y las cuotas del prestamo escogido en la tabla.
+     */
     private void seleccionar() {
         int fila = tablePrestamo.getSelectedRow();
         if (fila < 0) {
@@ -450,6 +522,12 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Pasa los datos del prestamo al formulario y habilita los botones segun
+     * su estado.
+     *
+     * @param p el prestamo seleccionado
+     */
     private void mostrarPrestamo(Prestamo p) {
         txCedula.setText(p.getCedulaAsociado());
         try {
@@ -481,6 +559,12 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         btnActivar.setEnabled(p.getEstado() == EstadoPrestamo.ANULADO);
     }
 
+    /**
+     * Habilita los campos para solicitar un prestamo nuevo o los botones para
+     * pagar, anular y activar.
+     *
+     * @param nuevo true para solicitar, false si hay un prestamo elegido
+     */
     private void editar(boolean nuevo) {
         txCedula.setEnabled(nuevo);
         btnBuscar.setEnabled(nuevo);
@@ -494,6 +578,9 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         btnActivar.setEnabled(!nuevo);
     }
 
+    /**
+     * Carga la tabla de cuotas del prestamo seleccionado.
+     */
     private void mostrarCuotas() {
         DefaultTableModel modelo = (DefaultTableModel) tableCuota.getModel();
         modelo.setRowCount(0);
@@ -515,6 +602,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Solicita un prestamo para el asociado buscado con el monto, plazo, tipo
+     * de interes y tasa elegidos. Antes revisa que la tasa siga activa.
+     */
     private void solicitar() {
         if (cedulaActual == null || !cedulaActual.equals(txCedula.getText().trim())) {
             Pantalla.aviso(this, "Primero busque al asociado por su cedula.");
@@ -550,6 +641,9 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Paga la cuota seleccionada o, si no hay ninguna, la siguiente pendiente.
+     */
     private void pagar() {
         if (seleccionado == null) {
             Pantalla.aviso(this, "Seleccione un prestamo en la tabla.");
@@ -577,6 +671,13 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Busca la primera cuota pendiente del prestamo seleccionado.
+     *
+     * @return el numero de la cuota, o 0 si no hay pendientes
+     * @throws IOException si no se puede leer el archivo de prestamos
+     * @throws CoopeTicaException si no existe el prestamo seleccionado
+     */
     private int siguientePendiente() throws IOException, CoopeTicaException {
         for (Cuota c : servicio.listarCuotas(seleccionado)) {
             if (c.getEstado() == EstadoCuota.PENDIENTE) {
@@ -586,6 +687,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         return 0;
     }
 
+    /**
+     * Anula el prestamo seleccionado despues de pedir confirmacion. Sus cuotas
+     * pendientes quedan anuladas.
+     */
     private void anular() {
         if (seleccionado == null) {
             Pantalla.aviso(this, "Seleccione un prestamo en la tabla.");
@@ -609,6 +714,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Activa de nuevo el prestamo anulado despues de pedir confirmacion. Sus
+     * cuotas anuladas vuelven a quedar pendientes.
+     */
     private void activar() {
         if (seleccionado == null) {
             Pantalla.aviso(this, "Seleccione un prestamo en la tabla.");
@@ -632,6 +741,9 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Limpia los datos del prestamo sin borrar la cedula del asociado.
+     */
     private void limpiarCampos() {
         seleccionado = null;
         txMonto.setText("");
@@ -644,6 +756,10 @@ public class PanelPrestamos extends javax.swing.JPanel implements Refrescable {
         editar(true);
     }
 
+    /**
+     * Limpia todo el formulario, quita la busqueda y muestra todos los
+     * prestamos.
+     */
     private void limpiar() {
         txCedula.setText("");
         cedulaBuscada = null;

@@ -5,11 +5,17 @@
 package coopetica.excepciones;
 
 /**
+ * Se lanza cuando un retiro supera el saldo de aportes del asociado.
  *
  * @author Eduardo Planelles
  */
 public class SaldoInsuficienteException extends CoopeTicaException {
 
+    /**
+     * Crea la excepcion con el mensaje que se le muestra al usuario.
+     *
+     * @param mensaje el mensaje del error
+     */
     public SaldoInsuficienteException(String mensaje) {
         super(mensaje);
     }

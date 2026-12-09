@@ -15,6 +15,7 @@ import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Panel para registrar asociados y depositar o retirar sus aportes.
  *
  * @author Eduardo Planelles
  */
@@ -31,6 +32,9 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelAsociados
+     *
+     * @param asociados servicio de asociados
+     * @param sucursales servicio de sucursales, para escoger la sucursal
      */
     public PanelAsociados(AsociadoServicio asociados, SucursalServicio sucursales) {
         this.asociados = asociados;
@@ -234,26 +238,51 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Retira el monto escrito del saldo de aportes del asociado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnRetirarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirarActionPerformed
         // TODO add your handling code here:
         moverAporte(false);
     }//GEN-LAST:event_btnRetirarActionPerformed
 
+    /**
+     * Registra el asociado escrito en el formulario.
+     *
+     * @param evt el evento del boton
+     */
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         // TODO add your handling code here:
         registrar();
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
+    /**
+     * Deposita el monto escrito al saldo de aportes del asociado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnDepositarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepositarActionPerformed
         // TODO add your handling code here:
         moverAporte(true);
     }//GEN-LAST:event_btnDepositarActionPerformed
 
+    /**
+     * Limpia el formulario para registrar otro asociado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    /**
+     * Carga la tabla con los asociados de la sucursal escogida en el filtro.
+     *
+     * @param evt el evento del combo
+     */
     private void cbFiltroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbFiltroActionPerformed
         // TODO add your handling code here:
         if (!cargando) {
@@ -262,11 +291,21 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }//GEN-LAST:event_cbFiltroActionPerformed
 
+    /**
+     * Muestra en el formulario el asociado seleccionado en la tabla.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tableAsociadoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableAsociadoMouseClicked
         // TODO add your handling code here:
         seleccionar();
     }//GEN-LAST:event_tableAsociadoMouseClicked
 
+    /**
+     * Busca el asociado por la cedula escrita.
+     *
+     * @param evt el evento del boton
+     */
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
         buscar();
@@ -297,6 +336,10 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextField txSaldo;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Vuelve a cargar las sucursales en los combos, la tabla y el siguiente
+     * numero de asociado.
+     */
     @Override
     public void cargar() {
         cargando = true;
@@ -328,6 +371,9 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Calcula el numero que le toca al siguiente asociado.
+     */
     private void calcularNumero() {
         try {
             numeroNuevo = asociados.siguienteNumero();
@@ -336,6 +382,10 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Carga la tabla con el asociado buscado o, si no hay busqueda, con los
+     * asociados de la sucursal del filtro.
+     */
     private void cargarTabla() {
         DefaultTableModel modelo = (DefaultTableModel) tableAsociado.getModel();
         modelo.setRowCount(0);
@@ -369,6 +419,10 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Registra el asociado del formulario con el siguiente numero. Si no se
+     * escribe saldo inicial, queda en cero.
+     */
     private void registrar() {
         Sucursal sucursal = (Sucursal) cbSucursal.getSelectedItem();
         if (sucursal == null) {
@@ -397,6 +451,11 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Deposita o retira el monto de aporte del asociado de la cedula escrita.
+     *
+     * @param deposito true para depositar, false para retirar
+     */
     private void moverAporte(boolean deposito) {
         String cedula = txCedula.getText().trim();
         if (cedula.isEmpty()) {
@@ -427,6 +486,9 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Muestra en el formulario el asociado de la fila seleccionada.
+     */
     private void seleccionar() {
         int fila = tableAsociado.getSelectedRow();
         if (fila < 0) {
@@ -442,6 +504,10 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Busca el asociado por la cedula escrita y lo muestra en el formulario. Si
+     * no existe, deja el formulario listo para registrarlo.
+     */
     private void buscar() {
         String cedula = txCedula.getText().trim();
         if (cedula.isEmpty()) {
@@ -472,6 +538,12 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Pasa los datos del asociado al formulario y bloquea los campos que ya no
+     * se pueden cambiar.
+     *
+     * @param a el asociado a mostrar
+     */
     private void mostrar(Asociado a) {
         txCedula.setText(a.getCedula());
         txNumero.setText(a.getNumeroAsociado());
@@ -483,6 +555,11 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         txMonto.requestFocusInWindow();
     }
 
+    /**
+     * Activa o desactiva los campos de registro segun haya un asociado cargado.
+     *
+     * @param cargado true si hay un asociado cargado en el formulario
+     */
     private void bloquear(boolean cargado) {
         asociadoCargado = cargado;
         txCedula.setEnabled(!cargado);
@@ -493,6 +570,9 @@ public class PanelAsociados extends javax.swing.JPanel implements Refrescable {
         btnRegistrar.setEnabled(!cargado);
     }
 
+    /**
+     * Limpia el formulario y la busqueda para registrar un asociado nuevo.
+     */
     private void limpiar() {
         bloquear(false);
         calcularNumero();

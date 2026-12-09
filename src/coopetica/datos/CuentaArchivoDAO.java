@@ -17,6 +17,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 
 /**
+ * Lee y guarda las cuentas en el archivo cuentas.txt.
  *
  * @author Eduardo Planelles
  */
@@ -24,19 +25,44 @@ public class CuentaArchivoDAO implements RepositorioCuentas {
 
     private final String nombreArchivo;
 
+    /**
+     * Usa el archivo de cuentas de la carpeta de datos.
+     *
+     * @throws IOException si no se puede crear el archivo
+     */
     public CuentaArchivoDAO() throws IOException {
         this(GestorPersistencia.getInstancia().getRuta(GestorPersistencia.CUENTAS));
     }
 
+    /**
+     * Usa el archivo de cuentas que esta en esa ruta.
+     *
+     * @param ruta ruta del archivo
+     * @throws IOException si no se puede crear el archivo
+     */
     public CuentaArchivoDAO(Path ruta) throws IOException {
         this(ruta.toString());
     }
 
+    /**
+     * Usa el archivo de cuentas con ese nombre y lo crea si no existe.
+     *
+     * @param nombreArchivo ruta del archivo
+     * @throws IOException si no se puede crear el archivo
+     */
     public CuentaArchivoDAO(String nombreArchivo) throws IOException {
         this.nombreArchivo = nombreArchivo;
         GestorPersistencia.getInstancia().prepararArchivo(nombreArchivo);
     }
 
+    /**
+     * Lee el archivo y arma una cuenta de ahorro ("A") o corriente ("C") por
+     * linea. Una linea mal formada o una cuenta repetida detiene la lectura.
+     *
+     * @return la lista de cuentas
+     * @throws IOException si no se puede leer el archivo o una linea es
+     * invalida
+     */
     @Override
     public ArrayList<Cuenta> listar() throws IOException {
         ArrayList<Cuenta> lista = new ArrayList<>();
@@ -77,6 +103,14 @@ public class CuentaArchivoDAO implements RepositorioCuentas {
         return lista;
     }
 
+    /**
+     * Reescribe el archivo con una linea por cuenta: marca, numero, cedula,
+     * saldo y tasa o limite de sobregiro.
+     *
+     * @param cuentas la lista completa de cuentas
+     * @throws IOException si no se puede escribir el archivo o el tipo de
+     * cuenta no es soportado
+     */
     @Override
     public void guardarTodas(ArrayList<Cuenta> cuentas) throws IOException {
         ArrayList<String> lineas = new ArrayList<>();

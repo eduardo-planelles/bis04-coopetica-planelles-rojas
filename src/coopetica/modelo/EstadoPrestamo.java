@@ -5,6 +5,7 @@
 package coopetica.modelo;
 
 /**
+ * Estados posibles de un prestamo.
  *
  * @author Eduardo Planelles
  */

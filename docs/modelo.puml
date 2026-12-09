@@ -1,0 +1,725 @@
+@startuml modelo
+' Diagrama de clases completo de CoopeTica.
+' Corresponde al codigo de src/coopetica (paquetes modelo, excepciones, datos, logica y presentacion).
+' Para dibujarlo: java -jar plantuml.jar -tsvg docs/modelo.puml  (o la extension PlantUML de VS Code / NetBeans)
+
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam BackgroundColor #ffffff
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1c2230
+skinparam TitleFontSize 18
+skinparam ArrowColor #5d6678
+skinparam ArrowFontColor #5d6678
+skinparam ArrowFontSize 11
+skinparam ClassBackgroundColor #e6f0ff
+skinparam ClassBorderColor #2f6fde
+skinparam ClassHeaderBackgroundColor #e6f0ff
+skinparam PackageBackgroundColor #f6f7f9
+skinparam PackageBorderColor #b8bec9
+skinparam NoteBackgroundColor #fffbea
+skinparam NoteBorderColor #b7791f
+skinparam LegendBackgroundColor #ffffff
+skinparam LegendBorderColor #b8bec9
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+hide empty members
+
+title CoopeTica R.L. - Diagrama de clases completo
+
+' =====================================================================
+package "coopetica.modelo" {
+
+  abstract class Cuenta {
+    - numero : String {readOnly}
+    - cedulaAsociado : String {readOnly}
+    - saldo : double
+    # Cuenta(numero : String, cedulaAsociado : String, saldo : double)
+    + getNumero() : String
+    + getCedulaAsociado() : String
+    + getSaldo() : double
+    # setSaldo(saldo : double) : void
+    # montoValido(monto : double) : boolean
+    + depositar(monto : double) : void
+    + {abstract} retirar(monto : double) : boolean
+    + {abstract} getTipo() : String
+    + equals(otro : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class CuentaAhorro {
+    - tasaInteres : double {readOnly}
+    + CuentaAhorro(numero : String, cedulaAsociado : String, saldo : double, tasaInteres : double)
+    + getTasaInteres() : double
+    + calcularInteresMensual() : double
+    + retirar(monto : double) : boolean
+    + getTipo() : String
+    + toString() : String
+  }
+
+  class CuentaCorriente {
+    - limiteSobregiro : double {readOnly}
+    + CuentaCorriente(numero : String, cedulaAsociado : String, saldo : double, limiteSobregiro : double)
+    + getLimiteSobregiro() : double
+    + retirar(monto : double) : boolean
+    + getTipo() : String
+    + toString() : String
+  }
+
+  class Sucursal {
+    - codigo : String {readOnly}
+    - nombre : String
+    - activo : boolean
+    + Sucursal(codigo : String, nombre : String)
+    + Sucursal(codigo : String, nombre : String, activo : boolean)
+    + getCodigo() : String
+    + getNombre() : String
+    + setNombre(nombre : String) : void
+    + isActivo() : boolean
+    + setActivo(activo : boolean) : void
+    + equals(otro : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class Asociado {
+    - cedula : String {readOnly}
+    - numeroAsociado : String {readOnly}
+    - nombre : String
+    - sucursal : Sucursal
+    - saldoAportes : double
+    + Asociado(cedula : String, numeroAsociado : String, nombre : String, sucursal : Sucursal, saldoAportes : double)
+    + getCedula() : String
+    + getNumeroAsociado() : String
+    + getNombre() : String
+    + getSucursal() : Sucursal
+    + getSaldoAportes() : double
+    + setNombre(nombre : String) : void
+    + setSucursal(sucursal : Sucursal) : void
+    + depositarAporte(monto : double) : void
+    + retirarAporte(monto : double) : void
+    + equals(otro : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class Prestamo {
+    - numero : String {readOnly}
+    - cedulaAsociado : String {readOnly}
+    - monto : double {readOnly}
+    - plazoMeses : int {readOnly}
+    - tasaAnual : double {readOnly}
+    - fechaSolicitud : LocalDate {readOnly}
+    - tipoInteres : TasaInteres {readOnly}
+    - estado : EstadoPrestamo
+    - cuotas : ArrayList<Cuota> {readOnly}
+    + Prestamo(numero : String, cedulaAsociado : String, monto : double, plazoMeses : int, tasaAnual : double, fechaSolicitud : LocalDate)
+    + Prestamo(numero : String, cedulaAsociado : String, monto : double, plazoMeses : int, tasaAnual : double, tipoInteres : TasaInteres, fechaSolicitud : LocalDate)
+    - generarCuotas() : void
+    + calcularMontoCuota() : double
+    + getTipoInteres() : TasaInteres
+    + getNumero() : String
+    + getCedulaAsociado() : String
+    + getMonto() : double
+    + getPlazoMeses() : int
+    + getTasaAnual() : double
+    + getFechaSolicitud() : LocalDate
+    + getEstado() : EstadoPrestamo
+    + estaActivo() : boolean
+    + getCuotas() : ArrayList<Cuota>
+    + getCuota(numeroCuota : int) : Cuota
+    + pagarCuota(numeroCuota : int) : void
+    + anular() : void
+    + activar() : void
+    + cantidadCuotas(estadoCuota : EstadoCuota) : int
+    + saldoPendiente() : double
+    + equals(otro : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class Cuota {
+    - numero : int {readOnly}
+    - monto : double {readOnly}
+    - fechaVencimiento : LocalDate {readOnly}
+    - estado : EstadoCuota
+    ~ Cuota(numero : int, monto : double, fechaVencimiento : LocalDate)
+    + getNumero() : int
+    + getMonto() : double
+    + getFechaVencimiento() : LocalDate
+    + getEstado() : EstadoCuota
+    ~ marcarPagada() : void
+    ~ anular() : void
+    ~ reactivar() : void
+    + toString() : String
+  }
+
+  enum EstadoPrestamo {
+    ACTIVO
+    PAGADO
+    ANULADO
+  }
+
+  enum EstadoCuota {
+    PENDIENTE
+    PAGADA
+    ANULADA
+  }
+
+  interface TasaInteres <<Estrategia>> {
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+    + getCodigo() : String
+  }
+
+  class InteresSimple {
+    + {static} CODIGO : String = "SIMPLE"
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+    + getCodigo() : String
+    + toString() : String
+  }
+
+  class InteresCompuesto {
+    + {static} CODIGO : String = "COMPUESTO"
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+    + getCodigo() : String
+    + toString() : String
+  }
+
+  class Parametro {
+    + {static} LIMITE_SOBREGIRO : String
+    + {static} TASA_SIMPLE : String
+    + {static} TASA_COMPUESTO : String
+    + {static} TASA_AHORRO : String
+    - tipo : String {readOnly}
+    - valor : double {readOnly}
+    - activo : boolean
+    + Parametro(tipo : String, valor : double)
+    + Parametro(tipo : String, valor : double, activo : boolean)
+    + getTipo() : String
+    + getValor() : double
+    + isActivo() : boolean
+    + setActivo(activo : boolean) : void
+    + esTasa() : boolean
+    + getDescripcion() : String
+    + {static} tipoDeTasa(tipoInteres : TasaInteres) : String
+    + equals(otro : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+}
+
+' =====================================================================
+package "coopetica.excepciones" {
+  class CoopeTicaException {
+    + CoopeTicaException(mensaje : String)
+  }
+  class MontoInvalidoException {
+    + MontoInvalidoException(mensaje : String)
+  }
+  class SaldoInsuficienteException {
+    + SaldoInsuficienteException(mensaje : String)
+  }
+  class PrestamoActivoException {
+    + PrestamoActivoException(mensaje : String)
+  }
+  class "java.lang.Exception" as Exception
+}
+
+' =====================================================================
+package "coopetica.datos" {
+
+  class GestorPersistencia <<Singleton>> {
+    + {static} SUCURSALES : String = "sucursales.txt"
+    + {static} ASOCIADOS : String = "asociados.txt"
+    + {static} CUENTAS : String = "cuentas.txt"
+    + {static} PRESTAMOS : String = "prestamos.txt"
+    + {static} CUOTAS : String = "cuotas.txt"
+    + {static} PARAMETROS : String = "parametros.txt"
+    - {static} instancia : GestorPersistencia
+    - carpeta : File
+    - GestorPersistencia()
+    + {static} getInstancia() : GestorPersistencia
+    + getCarpeta() : File
+    + setCarpeta(carpeta : File) : void
+    + getRuta(nombreArchivo : String) : String
+    + prepararArchivo(ruta : String) : File
+    + prepararArchivos() : void
+  }
+
+  interface RepositorioCuentas {
+    + listar() : ArrayList<Cuenta>
+    + guardarTodas(cuentas : ArrayList<Cuenta>) : void
+  }
+
+  class CuentaArchivoDAO {
+    - nombreArchivo : String {readOnly}
+    + CuentaArchivoDAO()
+    + CuentaArchivoDAO(ruta : Path)
+    + CuentaArchivoDAO(nombreArchivo : String)
+    + listar() : ArrayList<Cuenta>
+    + guardarTodas(cuentas : ArrayList<Cuenta>) : void
+  }
+
+  class CuentaMemoriaDAO {
+    - cuentas : ArrayList<Cuenta>
+    + listar() : ArrayList<Cuenta>
+    + guardarTodas(nuevas : ArrayList<Cuenta>) : void
+    - copiar(origen : ArrayList<Cuenta>) : ArrayList<Cuenta>
+  }
+
+  class SucursalArchivoDAO {
+    + {static} SI : String
+    + {static} NO : String
+    - nombreArchivo : String {readOnly}
+    + SucursalArchivoDAO()
+    + SucursalArchivoDAO(nombreArchivo : String)
+    + listar() : ArrayList<Sucursal>
+    + guardarTodas(sucursales : ArrayList<Sucursal>) : void
+  }
+
+  class AsociadoArchivoDAO {
+    - nombreArchivo : String {readOnly}
+    - sucursales : SucursalArchivoDAO {readOnly}
+    + AsociadoArchivoDAO(sucursales : SucursalArchivoDAO)
+    + AsociadoArchivoDAO(nombreArchivo : String, sucursales : SucursalArchivoDAO)
+    + listar() : List<Asociado>
+    - buscarSucursal(lista : ArrayList<Sucursal>, codigo : String) : Sucursal
+    + agregar(a : Asociado) : void
+    + guardarTodos(asociados : List<Asociado>) : void
+    - linea(a : Asociado) : String
+  }
+
+  class PrestamoArchivoDAO {
+    - archivoPrestamos : String {readOnly}
+    - archivoCuotas : String {readOnly}
+    + PrestamoArchivoDAO()
+    + PrestamoArchivoDAO(archivoPrestamos : String, archivoCuotas : String)
+    + listar() : ArrayList<Prestamo>
+    - marcarCuotasPagadas(prestamos : ArrayList<Prestamo>) : void
+    - tipoInteres(codigo : String) : TasaInteres
+    - buscar(prestamos : ArrayList<Prestamo>, numero : String) : Prestamo
+    + guardarTodos(prestamos : ArrayList<Prestamo>) : void
+  }
+
+  class ParametrosArchivoDAO {
+    + {static} SI : String
+    + {static} NO : String
+    - nombreArchivo : String {readOnly}
+    + ParametrosArchivoDAO()
+    + ParametrosArchivoDAO(nombreArchivo : String)
+    + listar() : ArrayList<Parametro>
+    + guardarTodos(parametros : ArrayList<Parametro>) : void
+  }
+
+  class ReporteArchivoDAO {
+    + guardar(archivo : File, contenido : String) : void
+  }
+}
+
+' =====================================================================
+package "coopetica.logica" {
+
+  class SucursalServicio {
+    - dao : SucursalArchivoDAO {readOnly}
+    + SucursalServicio(dao : SucursalArchivoDAO)
+    + listar() : ArrayList<Sucursal>
+    + registrar(s : Sucursal) : String
+    + modificar(s : Sucursal) : String
+    + buscar(codigo : String) : Sucursal
+  }
+
+  class AsociadoServicio {
+    - dao : AsociadoArchivoDAO {readOnly}
+    - sucursales : SucursalServicio {readOnly}
+    + AsociadoServicio(dao : AsociadoArchivoDAO, sucursales : SucursalServicio)
+    + listar() : List<Asociado>
+    + registrar(a : Asociado) : String
+    + buscarPorCedula(cedula : String) : Asociado
+    + buscarPorNumero(numeroAsociado : String) : Asociado
+    + siguienteNumero() : String
+    + existe(cedula : String) : boolean
+    + listarPorSucursal(codigoSucursal : String) : List<Asociado>
+    + depositarAporte(cedula : String, monto : double) : void
+    + retirarAporte(cedula : String, monto : double) : void
+    - buscarEn(lista : List<Asociado>, cedula : String) : Asociado
+  }
+
+  class CuentaServicio {
+    + {static} TIPO_AHORRO : String = "A"
+    + {static} TIPO_CORRIENTE : String = "C"
+    - dao : RepositorioCuentas {readOnly}
+    - asociados : AsociadoServicio {readOnly}
+    + CuentaServicio(repositorio : RepositorioCuentas)
+    + CuentaServicio(repositorio : RepositorioCuentas, asociados : AsociadoServicio)
+    + listar() : ArrayList<Cuenta>
+    + buscar(numero : String) : Cuenta
+    + siguienteNumero(tipo : String) : String
+    + abrir(tipo : String, numero : String, cedula : String, montoTexto : String, extraTexto : String) : String
+    + esTipoValido(tipo : String) : boolean
+    + errorMonto(montoTexto : String) : String
+    + depositar(numero : String, montoTexto : String) : String
+    + retirar(numero : String, montoTexto : String) : String
+    + depositar(cedula : String, numero : String, montoTexto : String) : String
+    + retirar(cedula : String, numero : String, montoTexto : String) : String
+    + totalDepositado() : double
+    + totalAhorro() : double
+    + totalCorriente() : double
+    + listarPorAsociado(cedula : String) : ArrayList<Cuenta>
+    - sinAsociados(cedula : String) : String
+    - leerMonto(montoTexto : String) : Double
+    - validarAsociadoYCuenta(accion : String, cedula : String, numero : String) : String
+  }
+
+  class PrestamoServicio {
+    + {static} PLAZOS : int[] = {12, 36, 60}
+    - dao : PrestamoArchivoDAO {readOnly}
+    - asociados : AsociadoServicio {readOnly}
+    + PrestamoServicio(dao : PrestamoArchivoDAO, asociados : AsociadoServicio)
+    + listar() : ArrayList<Prestamo>
+    + listarActivos() : ArrayList<Prestamo>
+    + listarPorAsociado(cedula : String) : ArrayList<Prestamo>
+    + buscar(numero : String) : Prestamo
+    + buscarActivo(cedula : String) : Prestamo
+    + solicitar(cedula : String, monto : double, plazoMeses : int, tasaAnual : double) : Prestamo
+    + solicitar(cedula : String, monto : double, plazoMeses : int, tasaAnual : double, tipoInteres : TasaInteres) : Prestamo
+    + solicitar(cedula : String, monto : double, plazoMeses : int, tasaAnual : double, fecha : LocalDate) : Prestamo
+    + solicitar(cedula : String, monto : double, plazoMeses : int, tasaAnual : double, tipoInteres : TasaInteres, fecha : LocalDate) : Prestamo
+    + esPlazoValido(plazoMeses : int) : boolean
+    + listarCuotas(numeroPrestamo : String) : ArrayList<Cuota>
+    + pagarCuota(numeroPrestamo : String, numeroCuota : int) : void
+    + anular(numeroPrestamo : String) : void
+    + activar(numeroPrestamo : String) : void
+    - buscarEn(prestamos : ArrayList<Prestamo>, numero : String) : Prestamo
+  }
+
+  class ParametroServicio {
+    + {static} LIMITE_SOBREGIRO_INICIAL : double = 100000.0
+    + {static} TASA_INICIAL : double = 0.12
+    + {static} TASA_AHORRO_INICIAL : double = 0.03
+    - dao : ParametrosArchivoDAO {readOnly}
+    + ParametroServicio(dao : ParametrosArchivoDAO)
+    + listar() : ArrayList<Parametro>
+    + listarValores(tipo : String) : ArrayList<Double>
+    + listarTasas(tipoInteres : TasaInteres) : ArrayList<Double>
+    + agregar(p : Parametro) : String
+    + modificar(original : Parametro, nuevo : Parametro) : String
+    - asegurarActivo(lista : ArrayList<Parametro>, tipo : String, valorInicial : double) : void
+    - guardar(lista : ArrayList<Parametro>, tipo : String) : void
+  }
+
+  class ReporteServicio {
+    - {static} LINEA : String
+    - {static} FORMATO_FECHA : DateTimeFormatter
+    - sucursales : SucursalServicio {readOnly}
+    - asociados : AsociadoServicio {readOnly}
+    - cuentas : CuentaServicio {readOnly}
+    - prestamos : PrestamoServicio {readOnly}
+    - archivo : ReporteArchivoDAO {readOnly}
+    + ReporteServicio(sucursales : SucursalServicio, asociados : AsociadoServicio, cuentas : CuentaServicio, prestamos : PrestamoServicio)
+    + reporteSucursales() : String
+    + listarSucursales() : List<Sucursal>
+    + reporteAsociadosPorSucursal() : String
+    + reporteAsociadosPorSucursal(codigo : String) : String
+    + reporteCuentas() : String
+    + reportePrestamosActivos() : String
+    + reporteDeudasPorAsociado(cedula : String) : String
+    + guardar(contenido : String, destino : File) : void
+    - asociadosPorSucursal(lista : List<Sucursal>, titulo : String) : String
+    - encabezado(titulo : String) : StringBuilder
+    - cantidad(numero : int, singular : String, plural : String) : String
+    - sumarAportes(lista : List<Asociado>) : double
+    - nombreDe(cedula : String) : String
+    - proximoVencimiento(p : Prestamo) : String
+    - corto(texto : String, largo : int) : String
+    - monto(valor : double) : String
+    - porcentaje(tasa : double) : String
+  }
+
+  class ArchivosCuentas <<utilidad>> {
+    - ArchivosCuentas()
+    + {static} abrir(ruta : Path) : CuentaServicio
+    + {static} conExtension(ruta : Path) : Path
+    + {static} mismoArchivo(origen : Path, destino : Path) : boolean
+    + {static} exportar(servicio : CuentaServicio, origen : Path, destino : Path, reemplazar : boolean) : void
+  }
+}
+
+' =====================================================================
+package "coopetica.presentacion" {
+
+  interface Refrescable {
+    + cargar() : void
+  }
+
+  class FormPrincipal <<JFrame>> {
+    - panelReportes : PanelReportes
+    + FormPrincipal()
+    - mostrarReporte(tipo : int) : void
+    + {static} main(args : String[]) : void
+  }
+
+  class PanelSucursales <<JPanel>> {
+    - servicio : SucursalServicio {readOnly}
+    + PanelSucursales(servicio : SucursalServicio)
+    + cargar() : void
+    - registrar() : void
+    - modificar() : void
+    - seleccionar() : void
+    - editar(cargada : boolean) : void
+    - limpiar() : void
+  }
+
+  class PanelAsociados <<JPanel>> {
+    - {static} TODAS : String = "Todas"
+    - asociados : AsociadoServicio {readOnly}
+    - sucursales : SucursalServicio {readOnly}
+    - cargando : boolean
+    - asociadoCargado : boolean
+    - numeroNuevo : String
+    - cedulaBuscada : String
+    + PanelAsociados(asociados : AsociadoServicio, sucursales : SucursalServicio)
+    + cargar() : void
+    - calcularNumero() : void
+    - cargarTabla() : void
+    - registrar() : void
+    - moverAporte(deposito : boolean) : void
+    - seleccionar() : void
+    - buscar() : void
+    - mostrar(a : Asociado) : void
+    - bloquear(cargado : boolean) : void
+    - limpiar() : void
+  }
+
+  class PanelCuentas <<JPanel>> {
+    - servicio : CuentaServicio {readOnly}
+    - asociados : AsociadoServicio {readOnly}
+    - parametros : ParametroServicio {readOnly}
+    - cedulaBuscada : String
+    - cedulaActual : String
+    - nombreActual : String
+    - cedulaFiltro : String
+    - limites : ArrayList<Double>
+    - tasas : ArrayList<Double>
+    - seleccionada : String
+    + PanelCuentas(servicio : CuentaServicio, asociados : AsociadoServicio, parametros : ParametroServicio)
+    + cargar() : void
+    - mostrarTotales(cuentas : ArrayList<Cuenta>) : void
+    - cargarAsociados() : void
+    - elegirDeLista() : void
+    - elegirAsociado(cedula : String) : Asociado
+    - buscar() : void
+    - seleccionar() : void
+    - mostrarCuenta(cuenta : Cuenta) : void
+    - elegirValor(combo : JComboBox<String>, valor : String) : void
+    - editar(nueva : boolean) : void
+    - hayAsociado() : boolean
+    - cambiarTipo() : void
+    - cargarTasas() : void
+    - cargarLimites() : void
+    - abrir() : void
+    - operar(deposito : boolean) : void
+    - mostrar(resultado : String, exito : String) : void
+    - limpiarCampos() : void
+    - limpiar() : void
+  }
+
+  class PanelPrestamos <<JPanel>> {
+    - servicio : PrestamoServicio {readOnly}
+    - asociados : AsociadoServicio {readOnly}
+    - parametros : ParametroServicio {readOnly}
+    - cedulaBuscada : String
+    - cedulaActual : String
+    - seleccionado : String
+    - tasas : ArrayList<Double>
+    + PanelPrestamos(servicio : PrestamoServicio, asociados : AsociadoServicio, parametros : ParametroServicio)
+    + cargar() : void
+    - tipoElegido() : TasaInteres
+    - cargarTasas() : void
+    - elegirAsociado(cedula : String) : Asociado
+    - buscar() : void
+    - seleccionar() : void
+    - mostrarPrestamo(p : Prestamo) : void
+    - editar(nuevo : boolean) : void
+    - mostrarCuotas() : void
+    - solicitar() : void
+    - siguientePendiente() : int
+    - pagar() : void
+    - anular() : void
+    - activar() : void
+    - limpiarCampos() : void
+    - limpiar() : void
+  }
+
+  class PanelReportes <<JPanel>> {
+    + {static} SUCURSALES : int = 0
+    + {static} ASOCIADOS_POR_SUCURSAL : int = 1
+    + {static} CUENTAS : int = 2
+    + {static} PRESTAMOS_ACTIVOS : int = 3
+    + {static} DEUDAS_POR_ASOCIADO : int = 4
+    - {static} NOMBRES : String[]
+    - servicio : ReporteServicio {readOnly}
+    - sucursales : List<Sucursal>
+    - generado : int = -1
+    - nombreGenerado : String
+    - ultimaCarpeta : File
+    + PanelReportes(servicio : ReporteServicio)
+    + cargar() : void
+    + mostrarReporte(tipo : int) : void
+    - cargarSucursales() : void
+    - codigoSucursal() : String
+    - esAsociados() : boolean
+    - esDeudas() : boolean
+    - cambiarTipo() : void
+    - cambiarAlcance() : void
+    - generar() : void
+    - guardar() : void
+    - limpiar() : void
+  }
+
+  class PanelParametros <<JPanel>> {
+    - servicio : ParametroServicio {readOnly}
+    - filas : ArrayList<Parametro>
+    - seleccionado : Parametro
+    + PanelParametros(servicio : ParametroServicio)
+    + cargar() : void
+    - agregar(tipo : String, campo : JTextField, nombre : String) : void
+    - convertir(tipo : String, valor : double) : double
+    - mostrarValor(p : Parametro) : String
+    - campoDe(tipo : String) : JTextField
+    - seleccionar() : void
+    - modificar() : void
+    - editar(modificando : boolean) : void
+    - limpiarCampos() : void
+    - limpiar() : void
+  }
+
+  class Pantalla <<utilidad>> {
+    - {static} TITULO : String = "CoopeTica"
+    - Pantalla()
+    + {static} monto(valor : double) : String
+    + {static} porcentaje(tasa : double) : String
+    + {static} leerNumero(texto : String, campo : String) : double
+    + {static} aviso(padre : Component, mensaje : String) : void
+    + {static} error(padre : Component, mensaje : String) : void
+  }
+}
+
+' =====================================================================
+' 1. GENERALIZACION (extends) y realizacion de interfaces (implements)
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaCorriente
+Exception <|-- CoopeTicaException
+CoopeTicaException <|-- MontoInvalidoException
+CoopeTicaException <|-- SaldoInsuficienteException
+CoopeTicaException <|-- PrestamoActivoException
+TasaInteres <|.. InteresSimple
+TasaInteres <|.. InteresCompuesto
+RepositorioCuentas <|.. CuentaArchivoDAO
+RepositorioCuentas <|.. CuentaMemoriaDAO
+Refrescable <|.. PanelSucursales
+Refrescable <|.. PanelAsociados
+Refrescable <|.. PanelCuentas
+Refrescable <|.. PanelPrestamos
+Refrescable <|.. PanelReportes
+Refrescable <|.. PanelParametros
+
+' 2. COMPOSICION: la parte se crea dentro del todo y no existe sin el
+Prestamo "1" *-- "1..*" Cuota : cuotas >
+ReporteServicio "1" *-- "1" ReporteArchivoDAO : archivo >
+FormPrincipal "1" *-- "1" PanelSucursales
+FormPrincipal "1" *-- "1" PanelAsociados
+FormPrincipal "1" *-- "1" PanelCuentas
+FormPrincipal "1" *-- "1" PanelPrestamos
+FormPrincipal "1" *-- "1" PanelReportes
+FormPrincipal "1" *-- "1" PanelParametros
+
+' 3. AGREGACION: el todo recibe las partes ya creadas; las partes viven sin el
+ReporteServicio "0..*" o-- "1" SucursalServicio : sucursales >
+ReporteServicio "0..*" o-- "1" AsociadoServicio : asociados >
+ReporteServicio "0..*" o-- "1" CuentaServicio : cuentas >
+ReporteServicio "0..*" o-- "1" PrestamoServicio : prestamos >
+
+' 4. ASOCIACION
+Asociado "0..*" --> "1" Sucursal : sucursal >
+Asociado "1" -- "0..*" Cuenta : cedulaAsociado
+Asociado "1" -- "0..*" Prestamo : cedulaAsociado
+Prestamo "0..*" --> "1" TasaInteres : tipoInteres >
+Prestamo --> "1" EstadoPrestamo : estado >
+Cuota --> "1" EstadoCuota : estado >
+GestorPersistencia --> "0..1" GestorPersistencia : instancia >
+SucursalServicio --> "1" SucursalArchivoDAO : dao >
+AsociadoServicio --> "1" AsociadoArchivoDAO : dao >
+AsociadoServicio --> "1" SucursalServicio : sucursales >
+AsociadoArchivoDAO --> "1" SucursalArchivoDAO : sucursales >
+CuentaServicio --> "1" RepositorioCuentas : dao >
+CuentaServicio --> "0..1" AsociadoServicio : asociados >
+PrestamoServicio --> "1" PrestamoArchivoDAO : dao >
+PrestamoServicio --> "1" AsociadoServicio : asociados >
+ParametroServicio --> "1" ParametrosArchivoDAO : dao >
+PanelSucursales --> "1" SucursalServicio
+PanelAsociados --> "1" AsociadoServicio
+PanelAsociados --> "1" SucursalServicio
+PanelCuentas --> "1" CuentaServicio
+PanelCuentas --> "1" ParametroServicio
+PanelPrestamos --> "1" PrestamoServicio
+PanelPrestamos --> "1" ParametroServicio
+PanelReportes --> "1" ReporteServicio
+PanelParametros --> "1" ParametroServicio
+
+' 5. DEPENDENCIA: uso temporal (parametro, variable local, excepcion o llamada estatica)
+Asociado ..> MontoInvalidoException : <<lanza>>
+Asociado ..> SaldoInsuficienteException : <<lanza>>
+Prestamo ..> CoopeTicaException : <<lanza>>
+PrestamoServicio ..> PrestamoActivoException : <<lanza>>
+PrestamoServicio ..> MontoInvalidoException : <<lanza>>
+Parametro ..> TasaInteres : <<usa>>
+SucursalArchivoDAO ..> GestorPersistencia : <<usa>>
+AsociadoArchivoDAO ..> GestorPersistencia : <<usa>>
+CuentaArchivoDAO ..> GestorPersistencia : <<usa>>
+PrestamoArchivoDAO ..> GestorPersistencia : <<usa>>
+ParametrosArchivoDAO ..> GestorPersistencia : <<usa>>
+ArchivosCuentas ..> CuentaServicio : <<crea>>
+ArchivosCuentas ..> CuentaArchivoDAO : <<crea>>
+FormPrincipal ..> GestorPersistencia : <<usa>>
+FormPrincipal ..> Pantalla : <<usa>>
+PanelPrestamos ..> InteresSimple : <<crea>>
+PanelPrestamos ..> InteresCompuesto : <<crea>>
+PrestamoArchivoDAO ..> InteresSimple : <<crea>>
+PrestamoArchivoDAO ..> InteresCompuesto : <<crea>>
+
+note bottom of Prestamo
+  Multiplicidad del negocio: un asociado puede tener
+  varios prestamos, pero a lo sumo uno en estado ACTIVO.
+  Lo hace cumplir PrestamoServicio.solicitar() y activar()
+  (lanzan PrestamoActivoException).
+end note
+
+note top of Cuenta
+  Asociado - Cuenta y Asociado - Prestamo se enlazan por la
+  cedula (atributo cedulaAsociado), que es la clave del archivo.
+  El servicio valida que la cedula exista antes de abrir
+  la cuenta o solicitar el prestamo.
+end note
+
+legend right
+  **Relaciones**
+  Generalizacion: Cuenta <|-- CuentaAhorro / CuentaCorriente
+  Composicion: Prestamo *-- Cuota (las cuotas se crean dentro del prestamo)
+  Agregacion: ReporteServicio o-- servicios que recibe ya creados
+  Asociacion: Asociado --> Sucursal (exactamente una)
+  Dependencia: ..> excepciones, GestorPersistencia
+  ----
+  **Patrones**: Singleton = GestorPersistencia
+  Estrategia = TasaInteres (InteresSimple / InteresCompuesto)
+  ----
+  Visibilidad: + publico  - privado  # protegido  ~ de paquete
+  Las ventanas no listan los componentes Swing (botones, campos,
+  tablas) ni los manejadores de eventos: los genera NetBeans en
+  initComponents().
+endlegend
+
+@enduml

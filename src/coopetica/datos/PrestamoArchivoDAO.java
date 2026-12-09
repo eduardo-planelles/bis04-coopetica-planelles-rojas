@@ -23,6 +23,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 /**
+ * Lee y guarda los prestamos en prestamos.txt y sus cuotas en cuotas.txt.
  *
  * @author Eduardo Planelles
  */
@@ -31,11 +32,24 @@ public class PrestamoArchivoDAO {
     private final String archivoPrestamos;
     private final String archivoCuotas;
 
+    /**
+     * Usa los archivos de prestamos y de cuotas de la carpeta de datos.
+     *
+     * @throws IOException si no se pueden crear los archivos
+     */
     public PrestamoArchivoDAO() throws IOException {
         this(GestorPersistencia.getInstancia().getRuta(GestorPersistencia.PRESTAMOS),
                 GestorPersistencia.getInstancia().getRuta(GestorPersistencia.CUOTAS));
     }
 
+    /**
+     * Usa los archivos de prestamos y de cuotas con esos nombres y los crea si
+     * no existen.
+     *
+     * @param archivoPrestamos ruta del archivo de prestamos
+     * @param archivoCuotas ruta del archivo de cuotas
+     * @throws IOException si no se pueden crear los archivos
+     */
     public PrestamoArchivoDAO(String archivoPrestamos, String archivoCuotas) throws IOException {
         this.archivoPrestamos = archivoPrestamos;
         this.archivoCuotas = archivoCuotas;
@@ -43,6 +57,15 @@ public class PrestamoArchivoDAO {
         GestorPersistencia.getInstancia().prepararArchivo(archivoCuotas);
     }
 
+    /**
+     * Lee los prestamos, vuelve a marcar las cuotas pagadas y anula los que
+     * estaban anulados. Si el estado guardado no coincide con el de las
+     * cuotas, se detiene la lectura.
+     *
+     * @return la lista de prestamos con sus cuotas
+     * @throws IOException si no se pueden leer los archivos o los datos no
+     * cuadran
+     */
     public ArrayList<Prestamo> listar() throws IOException {
         ArrayList<Prestamo> prestamos = new ArrayList<>();
         ArrayList<EstadoPrestamo> estados = new ArrayList<>();
@@ -88,6 +111,14 @@ public class PrestamoArchivoDAO {
         return prestamos;
     }
 
+    /**
+     * Lee el archivo de cuotas y paga en cada prestamo las cuotas que estan
+     * guardadas como PAGADA.
+     *
+     * @param prestamos los prestamos leidos del archivo
+     * @throws IOException si no se puede leer el archivo o una linea es
+     * invalida
+     */
     private void marcarCuotasPagadas(ArrayList<Prestamo> prestamos) throws IOException {
         try (BufferedReader bR = new BufferedReader(new FileReader(archivoCuotas))) {
             String linea;
@@ -116,6 +147,14 @@ public class PrestamoArchivoDAO {
         }
     }
 
+    /**
+     * Devuelve el calculo de interes que corresponde al codigo guardado.
+     *
+     * @param codigo codigo de InteresSimple o de InteresCompuesto
+     * @return el interes simple o compuesto
+     * @throws IllegalArgumentException si el codigo no es de
+     * ninguno de los dos
+     */
     private TasaInteres tipoInteres(String codigo) {
         if (codigo.equals(InteresSimple.CODIGO)) {
             return new InteresSimple();
@@ -128,15 +167,29 @@ public class PrestamoArchivoDAO {
         }
     }
 
+    /**
+     * Busca en la lista el prestamo con ese numero.
+     *
+     * @param prestamos la lista de prestamos
+     * @param numero numero del prestamo
+     * @return el prestamo con ese numero, o null si no existe
+     */
     private Prestamo buscar(ArrayList<Prestamo> prestamos, String numero) {
         for (Prestamo p : prestamos) {
-            if (p.getNumero().equals(numero)) {
+            if (p.getNumero().equals(numero.trim().toUpperCase())) {
                 return p;
             }
         }
         return null;
     }
 
+    /**
+     * Reescribe los dos archivos: una linea por prestamo en prestamos.txt y
+     * una linea por cuota en cuotas.txt.
+     *
+     * @param prestamos la lista completa de prestamos
+     * @throws IOException si no se pueden escribir los archivos
+     */
     public void guardarTodos(ArrayList<Prestamo> prestamos) throws IOException {
         try (BufferedWriter bP = new BufferedWriter(new FileWriter(archivoPrestamos)); BufferedWriter bC = new BufferedWriter(new FileWriter(archivoCuotas))) {
             for (Prestamo p : prestamos) {

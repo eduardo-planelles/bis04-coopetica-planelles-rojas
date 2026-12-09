@@ -24,8 +24,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Arma los reportes del sistema como texto con columnas, listo para mostrarse en pantalla o guardarse en un
- * archivo.
+ * Arma los reportes del sistema como texto con columnas, listo para mostrarse
+ * en pantalla o guardarse en un archivo.
  *
  * @author Eduardo Planelles
  */
@@ -58,7 +58,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte de sucursales con la cantidad de asociados y el total de sus aportes.
+     * Reporte de sucursales con la cantidad de asociados y el total de sus
+     * aportes.
      *
      * @return el reporte como texto
      * @throws IOException si no se pueden leer los archivos de datos
@@ -89,7 +90,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Devuelve todas las sucursales (activas e inactivas), para escoger la del reporte de asociados.
+     * Devuelve todas las sucursales (activas e inactivas), para escoger la del
+     * reporte de asociados.
      *
      * @return la lista de sucursales
      * @throws IOException si no se puede leer el archivo de sucursales
@@ -99,8 +101,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte de asociados de todas las sucursales, agrupados por sucursal, con su saldo de aportes y el
-     * subtotal de cada sucursal.
+     * Reporte de asociados de todas las sucursales, agrupados por sucursal, con
+     * su saldo de aportes y el subtotal de cada sucursal.
      *
      * @return el reporte como texto
      * @throws IOException si no se pueden leer los archivos de datos
@@ -110,8 +112,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte de asociados de una sucursal, con su saldo de aportes. Si el codigo viene vacio se hace el de
-     * todas las sucursales.
+     * Reporte de asociados de una sucursal, con su saldo de aportes. Si el
+     * codigo viene vacio se hace el de todas las sucursales.
      *
      * @param codigo codigo de la sucursal, o vacio para todas
      * @return el reporte como texto
@@ -132,6 +134,15 @@ public class ReporteServicio {
                 + " (SALDO DE APORTES)");
     }
 
+    /**
+     * Arma el reporte de asociados de las sucursales de la lista, con el
+     * subtotal de cada sucursal y el total general.
+     *
+     * @param lista sucursales que entran en el reporte
+     * @param titulo titulo del reporte
+     * @return el reporte como texto
+     * @throws IOException si no se pueden leer los archivos de datos
+     */
     private String asociadosPorSucursal(List<Sucursal> lista, String titulo) throws IOException {
         StringBuilder sb = encabezado(titulo);
         int totalAsociados = 0;
@@ -161,7 +172,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte de todas las cuentas de ahorro y corrientes, con su saldo y los totales por tipo.
+     * Reporte de todas las cuentas de ahorro y corrientes, con su saldo y los
+     * totales por tipo.
      *
      * @return el reporte como texto
      * @throws IOException si no se pueden leer los archivos de datos
@@ -195,7 +207,8 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte del estado de los prestamos activos: cuotas pagadas y pendientes, saldo y proximo vencimiento.
+     * Reporte del estado de los prestamos activos: cuotas pagadas y pendientes,
+     * saldo y proximo vencimiento.
      *
      * @return el reporte como texto
      * @throws IOException si no se pueden leer los archivos de datos
@@ -226,10 +239,12 @@ public class ReporteServicio {
     }
 
     /**
-     * Reporte de lo que cada asociado tiene y debe en la cooperativa: aportes, cuentas de ahorro, cuentas
-     * corrientes (con el sobregiro usado) y prestamos activos.
+     * Reporte de lo que cada asociado tiene y debe en la cooperativa: aportes,
+     * cuentas de ahorro, cuentas corrientes (con el sobregiro usado) y
+     * prestamos activos.
      *
-     * @param cedula cedula del asociado; vacia o nula para incluir a todos los asociados
+     * @param cedula cedula del asociado; vacia o nula para incluir a todos los
+     * asociados
      * @return el reporte como texto
      * @throws IOException si no se pueden leer los archivos de datos
      * @throws CoopeTicaException si la cedula no corresponde a ningun asociado
@@ -311,6 +326,8 @@ public class ReporteServicio {
      * @param contenido texto del reporte
      * @param destino archivo donde se guarda
      * @throws IOException si no se puede escribir el archivo
+     * @throws IllegalArgumentException si todavia no se ha generado
+     * un reporte
      */
     public void guardar(String contenido, File destino) throws IOException {
         if (contenido == null || contenido.isBlank()) {
@@ -319,6 +336,13 @@ public class ReporteServicio {
         archivo.guardar(destino, contenido);
     }
 
+    /**
+     * Arma el encabezado comun de los reportes: nombre de la cooperativa,
+     * titulo y fecha de generacion.
+     *
+     * @param titulo titulo del reporte
+     * @return el texto con el encabezado, para seguir agregando el reporte
+     */
     private StringBuilder encabezado(String titulo) {
         StringBuilder sb = new StringBuilder();
         sb.append("COOPETICA R.L.\n");
@@ -328,6 +352,15 @@ public class ReporteServicio {
         return sb;
     }
 
+    /**
+     * Escribe una cantidad con la palabra en singular o plural, por ejemplo
+     * "1 asociado" o "3 asociados".
+     *
+     * @param numero cantidad
+     * @param singular palabra en singular
+     * @param plural palabra en plural
+     * @return la cantidad con su palabra
+     */
     private String cantidad(int numero, String singular, String plural) {
         if (numero == 1) {
             return "1 " + singular;
@@ -335,6 +368,12 @@ public class ReporteServicio {
         return numero + " " + plural;
     }
 
+    /**
+     * Suma el saldo de aportes de los asociados de la lista.
+     *
+     * @param lista asociados a sumar
+     * @return el total de aportes
+     */
     private double sumarAportes(List<Asociado> lista) {
         double total = 0;
         for (Asociado a : lista) {
@@ -343,6 +382,13 @@ public class ReporteServicio {
         return total;
     }
 
+    /**
+     * Busca el nombre del asociado con esa cedula.
+     *
+     * @param cedula cedula del asociado
+     * @return el nombre, o "(no registrado)" si el asociado no existe
+     * @throws IOException si no se puede leer el archivo de asociados
+     */
     private String nombreDe(String cedula) throws IOException {
         Asociado a = asociados.buscarPorCedula(cedula);
         if (a == null) {
@@ -351,6 +397,12 @@ public class ReporteServicio {
         return a.getNombre();
     }
 
+    /**
+     * Busca la fecha de vencimiento de la primera cuota pendiente.
+     *
+     * @param p prestamo
+     * @return la fecha como texto, o "-" si no quedan cuotas pendientes
+     */
     private String proximoVencimiento(Prestamo p) {
         for (Cuota c : p.getCuotas()) {
             if (c.getEstado() == EstadoCuota.PENDIENTE) {
@@ -360,6 +412,14 @@ public class ReporteServicio {
         return "-";
     }
 
+    /**
+     * Recorta el texto para que quepa en la columna; si es mas largo, lo
+     * termina con un punto.
+     *
+     * @param texto texto a recortar
+     * @param largo ancho maximo de la columna
+     * @return el texto recortado
+     */
     private String corto(String texto, int largo) {
         if (texto.length() <= largo) {
             return texto;
@@ -367,10 +427,22 @@ public class ReporteServicio {
         return texto.substring(0, largo - 1) + ".";
     }
 
+    /**
+     * Da formato a un monto con separador de miles y dos decimales.
+     *
+     * @param valor monto
+     * @return el monto con formato, por ejemplo 1,500.50
+     */
     private String monto(double valor) {
         return String.format(Locale.US, "%,.2f", valor);
     }
 
+    /**
+     * Da formato de porcentaje a una tasa, por ejemplo 0.12 como 12.00 %.
+     *
+     * @param tasa tasa en decimal
+     * @return la tasa como porcentaje
+     */
     private String porcentaje(double tasa) {
         return String.format(Locale.US, "%.2f %%", tasa * 100);
     }

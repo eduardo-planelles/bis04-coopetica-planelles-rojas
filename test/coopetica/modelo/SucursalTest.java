@@ -72,8 +72,8 @@ public class SucursalTest {
     }
 
     /**
-     * El codigo es obligatorio y no puede llevar comas (se guarda en un
-     * archivo separado por comas).
+     * El codigo es obligatorio y no puede llevar comas (se guarda en un archivo
+     * separado por comas).
      */
     @Test
     public void testConstructorDatosInvalidos() {

@@ -19,11 +19,12 @@ import coopetica.logica.SucursalServicio;
 import java.io.IOException;
 
 /**
+ * Ventana principal de CoopeTica, con el menu y una pestana por cada modulo.
  *
  * @author Eduardo Planelles
  */
 public class FormPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormPrincipal.class.getName());
 
     private PanelReportes panelReportes;
@@ -182,6 +183,11 @@ public class FormPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Muestra el mensaje Acerca de con la carpeta donde se guardan los datos.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemAcercaDeActionPerformed
         // TODO add your handling code here:
         javax.swing.JOptionPane.showMessageDialog(this,
@@ -190,31 +196,61 @@ public class FormPrincipal extends javax.swing.JFrame {
                 "Acerca de", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_menuItemAcercaDeActionPerformed
 
+    /**
+     * Abre la pestana de asociados.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemAsociadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemAsociadosActionPerformed
         // TODO add your handling code here:
         tabbedModulos.setSelectedIndex(1);
     }//GEN-LAST:event_menuItemAsociadosActionPerformed
 
+    /**
+     * Abre la pestana de cuentas.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemCuentasActionPerformed
         // TODO add your handling code here:
         tabbedModulos.setSelectedIndex(2);
     }//GEN-LAST:event_menuItemCuentasActionPerformed
 
+    /**
+     * Cierra la ventana principal.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemSalirActionPerformed
         // TODO add your handling code here:
         dispose();
     }//GEN-LAST:event_menuItemSalirActionPerformed
 
+    /**
+     * Abre la pestana de sucursales.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemSucursalesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemSucursalesActionPerformed
         // TODO add your handling code here:
         tabbedModulos.setSelectedIndex(0);
     }//GEN-LAST:event_menuItemSucursalesActionPerformed
 
+    /**
+     * Abre la pestana de prestamos.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemPrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemPrestamosActionPerformed
         // TODO add your handling code here:
         tabbedModulos.setSelectedIndex(3);
     }//GEN-LAST:event_menuItemPrestamosActionPerformed
 
+    /**
+     * Recarga los datos de la pestana que se acaba de escoger.
+     *
+     * @param evt el evento de las pestanas
+     */
     private void tabbedModulosStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_tabbedModulosStateChanged
         // TODO add your handling code here:
         if (tabbedModulos.getSelectedComponent() instanceof Refrescable panel) {
@@ -222,36 +258,71 @@ public class FormPrincipal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tabbedModulosStateChanged
 
+    /**
+     * Abre la pestana de parametros.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemParametrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemParametrosActionPerformed
         // TODO add your handling code here:
         tabbedModulos.setSelectedIndex(5);
     }//GEN-LAST:event_menuItemParametrosActionPerformed
 
+    /**
+     * Muestra el reporte de sucursales.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemReporteSucursalesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteSucursalesActionPerformed
         // TODO add your handling code here:
         mostrarReporte(PanelReportes.SUCURSALES);
     }//GEN-LAST:event_menuItemReporteSucursalesActionPerformed
 
+    /**
+     * Muestra el reporte de asociados por sucursal.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemReporteAsociadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteAsociadosActionPerformed
         // TODO add your handling code here:
         mostrarReporte(PanelReportes.ASOCIADOS_POR_SUCURSAL);
     }//GEN-LAST:event_menuItemReporteAsociadosActionPerformed
 
+    /**
+     * Muestra el reporte de cuentas de ahorro y corrientes.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemReporteCuentasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteCuentasActionPerformed
         // TODO add your handling code here:
         mostrarReporte(PanelReportes.CUENTAS);
     }//GEN-LAST:event_menuItemReporteCuentasActionPerformed
 
+    /**
+     * Muestra el reporte de prestamos activos.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemReportePrestamosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReportePrestamosActionPerformed
         // TODO add your handling code here:
         mostrarReporte(PanelReportes.PRESTAMOS_ACTIVOS);
     }//GEN-LAST:event_menuItemReportePrestamosActionPerformed
 
+    /**
+     * Muestra el reporte de deudas por asociado.
+     *
+     * @param evt el evento del menu
+     */
     private void menuItemReporteDeudasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuItemReporteDeudasActionPerformed
         // TODO add your handling code here:
         mostrarReporte(PanelReportes.DEUDAS_POR_ASOCIADO);
     }//GEN-LAST:event_menuItemReporteDeudasActionPerformed
 
+    /**
+     * Pasa a la pestana de reportes y genera el reporte indicado.
+     *
+     * @param tipo el tipo de reporte, una de las constantes de PanelReportes
+     */
     private void mostrarReporte(int tipo) {
         if (panelReportes != null) {
             tabbedModulos.setSelectedComponent(panelReportes);
@@ -260,6 +331,8 @@ public class FormPrincipal extends javax.swing.JFrame {
     }
 
     /**
+     * Abre la ventana principal del sistema.
+     *
      * @param args the command line arguments
      */
     public static void main(String args[]) {

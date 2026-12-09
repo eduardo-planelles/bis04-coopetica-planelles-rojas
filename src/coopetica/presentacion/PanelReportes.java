@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
+ * Panel para generar los reportes y guardarlos en un archivo de texto.
  *
  * @author Eduardo Planelles
  */
@@ -39,6 +40,8 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelReportes
+     *
+     * @param servicio servicio que arma los reportes
      */
     public PanelReportes(ReporteServicio servicio) {
         this.servicio = servicio;
@@ -166,26 +169,51 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Genera el reporte escogido.
+     *
+     * @param evt el evento del boton
+     */
     private void btnGenerarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarActionPerformed
         // TODO add your handling code here:
         generar();
     }//GEN-LAST:event_btnGenerarActionPerformed
 
+    /**
+     * Habilita los filtros que usa el tipo de reporte escogido.
+     *
+     * @param evt el evento del combo
+     */
     private void cbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbTipoActionPerformed
         // TODO add your handling code here:
         cambiarTipo();
     }//GEN-LAST:event_cbTipoActionPerformed
 
+    /**
+     * Guarda el reporte generado en un archivo de texto.
+     *
+     * @param evt el evento del boton
+     */
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
         guardar();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
+    /**
+     * Habilita la cedula cuando se escoge un solo asociado.
+     *
+     * @param evt el evento del combo
+     */
     private void cbAlcanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbAlcanceActionPerformed
         // TODO add your handling code here:
         cambiarAlcance();
     }//GEN-LAST:event_cbAlcanceActionPerformed
 
+    /**
+     * Borra el reporte y vuelve los filtros a su valor inicial.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
@@ -208,6 +236,10 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextArea txReporte;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Recarga las sucursales y vuelve a generar el reporte que estaba en
+     * pantalla, si todavia es el tipo escogido.
+     */
     @Override
     public void cargar() {
         cargarSucursales();
@@ -219,8 +251,8 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
     /**
      * Escoge un reporte desde el menu principal y lo genera.
      *
-     * @param tipo el reporte: SUCURSALES, ASOCIADOS_POR_SUCURSAL, CUENTAS, PRESTAMOS_ACTIVOS o
-     * DEUDAS_POR_ASOCIADO
+     * @param tipo el reporte: SUCURSALES, ASOCIADOS_POR_SUCURSAL, CUENTAS,
+     * PRESTAMOS_ACTIVOS o DEUDAS_POR_ASOCIADO
      */
     public void mostrarReporte(int tipo) {
         cbTipo.setSelectedIndex(tipo);
@@ -231,6 +263,9 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         generar();
     }
 
+    /**
+     * Llena el combo de sucursales y deja escogida la que estaba antes.
+     */
     private void cargarSucursales() {
         String anterior = codigoSucursal();
         cbSucursal.removeAllItems();
@@ -256,6 +291,11 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Devuelve el codigo de la sucursal escogida en el combo.
+     *
+     * @return el codigo de la sucursal, o vacio si son todas
+     */
     private String codigoSucursal() {
         int indice = cbSucursal.getSelectedIndex();
         if (indice <= 0 || indice > sucursales.size()) {
@@ -264,14 +304,27 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         return sucursales.get(indice - 1).getCodigo();
     }
 
+    /**
+     * Indica si el tipo escogido es el reporte de asociados por sucursal.
+     *
+     * @return true si es el reporte de asociados por sucursal
+     */
     private boolean esAsociados() {
         return cbTipo.getSelectedIndex() == ASOCIADOS_POR_SUCURSAL;
     }
 
+    /**
+     * Indica si el tipo escogido es el reporte de deudas por asociado.
+     *
+     * @return true si es el reporte de deudas por asociado
+     */
     private boolean esDeudas() {
         return cbTipo.getSelectedIndex() == DEUDAS_POR_ASOCIADO;
     }
 
+    /**
+     * Habilita la sucursal y el alcance solo en los reportes que los usan.
+     */
     private void cambiarTipo() {
         cbSucursal.setEnabled(esAsociados());
         if (!esAsociados()) {
@@ -284,6 +337,9 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         cambiarAlcance();
     }
 
+    /**
+     * Habilita la cedula solo en el reporte de deudas de un asociado.
+     */
     private void cambiarAlcance() {
         boolean unAsociado = esDeudas() && cbAlcance.getSelectedIndex() == 1;
         txCedula.setEnabled(unAsociado);
@@ -292,6 +348,9 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Genera el reporte escogido con sus filtros y lo muestra en pantalla.
+     */
     private void generar() {
         try {
             String reporte;
@@ -344,6 +403,10 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Guarda el reporte generado en el archivo .txt que escoja el usuario. Si
+     * el archivo ya existe, pide confirmacion antes de reemplazarlo.
+     */
     private void guardar() {
         if (generado < 0 || txReporte.getText().isBlank()) {
             Pantalla.aviso(this, "Primero genere un reporte.");
@@ -378,6 +441,9 @@ public class PanelReportes extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Borra el reporte y deja los filtros como al inicio.
+     */
     private void limpiar() {
         cbTipo.setSelectedIndex(0);
         cbSucursal.setSelectedIndex(0);

@@ -13,14 +13,25 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
+ * Abre y exporta los archivos de cuentas que escoge el usuario.
  *
  * @author Eduardo Planelles
  */
 public class ArchivosCuentas {
 
+    /**
+     * Constructor privado: la clase solo tiene metodos estaticos.
+     */
     private ArchivosCuentas() {
     }
 
+    /**
+     * Abre un archivo de cuentas y lo lee una vez para revisar que sirve.
+     *
+     * @param ruta archivo de cuentas
+     * @return el servicio de cuentas que trabaja sobre ese archivo
+     * @throws IOException si el archivo no existe o no se puede leer
+     */
     public static CuentaServicio abrir(Path ruta) throws IOException {
         if (ruta == null || !Files.isRegularFile(ruta)) {
             throw new IOException("Seleccione un archivo de cuentas existente.");
@@ -30,6 +41,12 @@ public class ArchivosCuentas {
         return candidato;
     }
 
+    /**
+     * Agrega la extension .txt al nombre del archivo si no la tiene.
+     *
+     * @param ruta ruta del archivo
+     * @return la ruta con la extension .txt
+     */
     public static Path conExtension(Path ruta) {
         String nombre = ruta.getFileName().toString();
         if (nombre.toLowerCase(Locale.ROOT).endsWith(".txt")) {
@@ -38,6 +55,14 @@ public class ArchivosCuentas {
         return ruta.resolveSibling(nombre + ".txt");
     }
 
+    /**
+     * Revisa si el origen y el destino (con .txt) son el mismo archivo.
+     *
+     * @param origen archivo activo
+     * @param destino archivo de destino
+     * @return true si son el mismo archivo; false si alguno es null
+     * @throws IOException si no se pueden comparar los archivos
+     */
     public static boolean mismoArchivo(Path origen, Path destino) throws IOException {
         if (origen == null || destino == null) {
             return false;
@@ -50,6 +75,16 @@ public class ArchivosCuentas {
         return Files.exists(a) && Files.exists(b) && Files.isSameFile(a, b);
     }
 
+    /**
+     * Copia todas las cuentas del servicio a otro archivo. No deja escribir
+     * sobre el archivo activo ni reemplazar un destino sin confirmacion.
+     *
+     * @param servicio servicio con las cuentas a exportar
+     * @param origen archivo activo
+     * @param destino archivo de destino; se le agrega .txt si no lo tiene
+     * @param reemplazar true si el usuario confirmo reemplazar el destino
+     * @throws IOException si el destino no sirve o no se puede escribir
+     */
     public static void exportar(CuentaServicio servicio, Path origen, Path destino, boolean reemplazar) throws IOException {
         destino = conExtension(destino);
         if (mismoArchivo(origen, destino)) {

@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pestana de cuentas: abre cuentas de ahorro y corrientes y registra los
+ * depositos y retiros de cada asociado.
  *
  * @author Eduardo Planelles
  */
@@ -35,6 +37,10 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelCuentas
+     *
+     * @param servicio servicio de cuentas
+     * @param asociados servicio de asociados, para buscar por cedula
+     * @param parametros servicio de parametros, para tasas y limites
      */
     public PanelCuentas(CuentaServicio servicio, AsociadoServicio asociados, ParametroServicio parametros) {
         this.servicio = servicio;
@@ -274,41 +280,81 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Retira el monto digitado de la cuenta seleccionada.
+     *
+     * @param evt el evento del boton
+     */
     private void btnRetirarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirarActionPerformed
         // TODO add your handling code here:
         operar(false);
     }//GEN-LAST:event_btnRetirarActionPerformed
 
+    /**
+     * Abre una cuenta nueva para el asociado buscado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAbrirActionPerformed
         // TODO add your handling code here:
         abrir();
     }//GEN-LAST:event_btnAbrirActionPerformed
 
+    /**
+     * Deposita el monto digitado en la cuenta seleccionada.
+     *
+     * @param evt el evento del boton
+     */
     private void btnDepositarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepositarActionPerformed
         // TODO add your handling code here:
         operar(true);
     }//GEN-LAST:event_btnDepositarActionPerformed
 
+    /**
+     * Limpia el formulario y vuelve a mostrar todas las cuentas.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    /**
+     * Habilita el combo de tasa o el de limite segun el tipo de cuenta.
+     *
+     * @param evt el evento del combo
+     */
     private void cbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbTipoActionPerformed
         // TODO add your handling code here:
         cambiarTipo();
     }//GEN-LAST:event_cbTipoActionPerformed
 
+    /**
+     * Muestra en el formulario la cuenta que se escogio en la tabla.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tableCuentaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableCuentaMouseClicked
         // TODO add your handling code here:
         seleccionar();
     }//GEN-LAST:event_tableCuentaMouseClicked
 
+    /**
+     * Busca al asociado por la cedula digitada y muestra sus cuentas.
+     *
+     * @param evt el evento del boton
+     */
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
         buscar();
     }//GEN-LAST:event_btnBuscarActionPerformed
 
+    /**
+     * Busca las cuentas del asociado que se escogio en la lista.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tableAsociadoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableAsociadoMouseClicked
         // TODO add your handling code here:
         elegirDeLista();
@@ -343,6 +389,10 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextField txNumero;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Carga la tabla con todas las cuentas o solo con las del asociado
+     * buscado, y actualiza los totales, la lista de asociados y los combos.
+     */
     @Override
     public void cargar() {
         DefaultTableModel modelo = (DefaultTableModel) tableCuenta.getModel();
@@ -390,6 +440,12 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Muestra el nombre del asociado buscado y los totales de ahorro, de
+     * corriente y en total de las cuentas de la tabla.
+     *
+     * @param cuentas las cuentas que se muestran en la tabla
+     */
     private void mostrarTotales(ArrayList<Cuenta> cuentas) {
         double ahorro = 0;
         double corriente = 0;
@@ -410,6 +466,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
                 + "      Corriente: " + Pantalla.monto(corriente));
     }
 
+    /**
+     * Carga la lista de asociados, o solo al asociado buscado si hay filtro.
+     */
     private void cargarAsociados() {
         DefaultTableModel modelo = (DefaultTableModel) tableAsociado.getModel();
         modelo.setRowCount(0);
@@ -430,6 +489,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Pasa la cedula del asociado escogido en la lista al campo y lo busca.
+     */
     private void elegirDeLista() {
         int fila = tableAsociado.getSelectedRow();
         if (fila < 0) {
@@ -439,6 +501,10 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         buscar();
     }
 
+    /**
+     * Busca al asociado por la cedula digitada y muestra solo sus cuentas. Si
+     * no existe, avisa que primero hay que registrarlo.
+     */
     private void buscar() {
         String cedula = txCedula.getText().trim();
         if (cedula.isEmpty()) {
@@ -472,6 +538,13 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Busca al asociado y guarda su cedula y su nombre como el asociado actual.
+     *
+     * @param cedula la cedula del asociado
+     * @return el asociado, o null si no existe
+     * @throws IOException si no se puede leer el archivo de asociados
+     */
     private Asociado elegirAsociado(String cedula) throws IOException {
         Asociado asociado = asociados.buscarPorCedula(cedula);
         if (asociado == null) {
@@ -484,6 +557,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         return asociado;
     }
 
+    /**
+     * Muestra la cuenta escogida en la tabla para depositar o retirar en ella.
+     */
     private void seleccionar() {
         int fila = tableCuenta.getSelectedRow();
         if (fila < 0) {
@@ -508,6 +584,12 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Pasa los datos de la cuenta al formulario y bloquea los campos de
+     * apertura.
+     *
+     * @param cuenta la cuenta seleccionada
+     */
     private void mostrarCuenta(Cuenta cuenta) {
         txNumero.setText(cuenta.getNumero());
         labelMontoInicial.setText("Saldo actual:");
@@ -526,6 +608,12 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         editar(false);
     }
 
+    /**
+     * Agrega el valor al combo si no esta y lo deja seleccionado.
+     *
+     * @param combo el combo de tasas o de limites
+     * @param valor el texto que se selecciona
+     */
     private void elegirValor(javax.swing.JComboBox<String> combo, String valor) {
         boolean existe = false;
         for (int i = 0; i < combo.getItemCount(); i++) {
@@ -539,6 +627,12 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         combo.setSelectedItem(valor);
     }
 
+    /**
+     * Habilita los campos para abrir una cuenta nueva o los de depositar y
+     * retirar en la cuenta seleccionada.
+     *
+     * @param nueva true para abrir una cuenta, false para depositar o retirar
+     */
     private void editar(boolean nueva) {
         cbTipo.setEnabled(nueva);
         txMontoInicial.setEnabled(nueva);
@@ -555,6 +649,11 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Revisa que la cedula digitada sea la del asociado que se busco.
+     *
+     * @return true si el asociado ya se busco, false si no
+     */
     private boolean hayAsociado() {
         if (cedulaActual == null || !cedulaActual.equals(txCedula.getText().trim())) {
             Pantalla.aviso(this, "Primero busque al asociado por su cedula.");
@@ -564,12 +663,18 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         return true;
     }
 
+    /**
+     * Habilita el combo de tasa o el de limite segun el tipo de cuenta.
+     */
     private void cambiarTipo() {
         boolean ahorro = cbTipo.getSelectedIndex() == 0;
         cbTasa.setEnabled(ahorro);
         cbLimite.setEnabled(!ahorro);
     }
 
+    /**
+     * Carga en el combo las tasas de ahorro activas.
+     */
     private void cargarTasas() {
         Object anterior = cbTasa.getSelectedItem();
         cbTasa.removeAllItems();
@@ -587,6 +692,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Carga en el combo los limites de sobregiro activos.
+     */
     private void cargarLimites() {
         Object anterior = cbLimite.getSelectedItem();
         cbLimite.removeAllItems();
@@ -604,6 +712,11 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Abre una cuenta de ahorro o corriente para el asociado con el monto
+     * inicial digitado. Antes revisa que la tasa o el limite elegido siga
+     * activo.
+     */
     private void abrir() {
         if (!hayAsociado()) {
             return;
@@ -652,6 +765,11 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Deposita o retira el monto digitado en la cuenta seleccionada.
+     *
+     * @param deposito true para depositar, false para retirar
+     */
     private void operar(boolean deposito) {
         if (!hayAsociado()) {
             return;
@@ -673,6 +791,13 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Muestra el mensaje de exito y recarga la tabla si el resultado es OK, o
+     * avisa el error.
+     *
+     * @param resultado OK o el mensaje de error del servicio
+     * @param exito el mensaje que se muestra si todo salio bien
+     */
     private void mostrar(String resultado, String exito) {
         if ("OK".equals(resultado)) {
             cargar();
@@ -683,6 +808,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Limpia los campos de la cuenta sin borrar la cedula del asociado.
+     */
     private void limpiarCampos() {
         seleccionada = null;
         cbTipo.setSelectedIndex(0);
@@ -693,6 +821,9 @@ public class PanelCuentas extends javax.swing.JPanel implements Refrescable {
         editar(true);
     }
 
+    /**
+     * Limpia todo el formulario, quita la busqueda y muestra todas las cuentas.
+     */
     private void limpiar() {
         txCedula.setText("");
         cedulaBuscada = null;

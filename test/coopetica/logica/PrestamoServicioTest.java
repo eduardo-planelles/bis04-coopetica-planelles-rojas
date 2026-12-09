@@ -47,6 +47,8 @@ public class PrestamoServicioTest {
     private File archivoPrestamos;
     private File archivoCuotas;
     private PrestamoServicio instance;
+    private AsociadoServicio asociados;
+    private Sucursal central;
 
     public PrestamoServicioTest() {
     }
@@ -63,11 +65,11 @@ public class PrestamoServicioTest {
     public void setUp() throws IOException {
         SucursalArchivoDAO daoSucursales = new SucursalArchivoDAO(new File(carpeta.getRoot(), "sucursales.txt").getPath());
         SucursalServicio sucursales = new SucursalServicio(daoSucursales);
-        Sucursal central = new Sucursal("S01", "San Jose Central");
+        central = new Sucursal("S01", "San Jose Central");
         sucursales.registrar(central);
 
         AsociadoArchivoDAO daoAsociados = new AsociadoArchivoDAO(new File(carpeta.getRoot(), "asociados.txt").getPath(), daoSucursales);
-        AsociadoServicio asociados = new AsociadoServicio(daoAsociados, sucursales);
+        asociados = new AsociadoServicio(daoAsociados, sucursales);
         asociados.registrar(new Asociado("118450236", "1001", "Juana Pereira Gomez", central, 350000.0));
         asociados.registrar(new Asociado("206730415", "1002", "Jose Luis Perez", central, 128500.0));
 
@@ -109,6 +111,38 @@ public class PrestamoServicioTest {
                 () -> instance.solicitar("206730415", 500000.0, 12, 0.12, FECHA));
         assertEquals("El asociado 206730415 ya tiene el prestamo activo P-0001", e.getMessage());
         assertEquals(1, instance.listar().size());
+    }
+
+    /**
+     * La cedula escrita con otras mayusculas (A100 / a100) es el mismo
+     * asociado: no puede sacar un segundo prestamo activo.
+     */
+    @Test
+    public void testSolicitarConPrestamoActivoOtrasMayusculas() throws Exception {
+        System.out.println("solicitar con prestamo activo y otras mayusculas");
+        asociados.registrar(new Asociado("A100", "1003", "Ana Mora Solis", central, 50000.0));
+        Prestamo primero = instance.solicitar("A100", 1200000.0, 12, 0.12, FECHA);
+        assertEquals("A100", primero.getCedulaAsociado());
+        assertThrows(PrestamoActivoException.class,
+                () -> instance.solicitar("a100", 500000.0, 12, 0.12, FECHA));
+        assertEquals(1, instance.listar().size());
+        assertEquals("P-0001", instance.buscarActivo("a100").getNumero());
+        assertEquals("P-0001", instance.buscar("p-0001").getNumero());
+        assertEquals(1, instance.listarPorAsociado("a100").size());
+    }
+
+    /**
+     * Lo que se guarda en el archivo queda en mayuscula, aunque venga en
+     * minuscula, y al leerlo se compara en mayuscula.
+     */
+    @Test
+    public void testGuardaYLeeEnMayuscula() throws Exception {
+        System.out.println("guarda y lee en mayuscula");
+        asociados.registrar(new Asociado("b200", "1004", "Luis Rojas Vega", central, 50000.0));
+        instance.solicitar("b200", 300000.0, 12, 0.12, FECHA);
+        Prestamo leido = new PrestamoServicio(new PrestamoArchivoDAO(archivoPrestamos.getPath(),
+                archivoCuotas.getPath()), asociados).buscarActivo("B200");
+        assertEquals("B200", leido.getCedulaAsociado());
     }
 
     /**
@@ -286,8 +320,8 @@ public class PrestamoServicioTest {
     }
 
     /**
-     * Un prestamo con interes compuesto guarda su tipo y lo recupera al leer
-     * el archivo.
+     * Un prestamo con interes compuesto guarda su tipo y lo recupera al leer el
+     * archivo.
      */
     @Test
     public void testSolicitarInteresCompuesto() throws Exception {

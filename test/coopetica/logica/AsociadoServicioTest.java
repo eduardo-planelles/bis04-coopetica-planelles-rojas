@@ -219,8 +219,8 @@ public class AsociadoServicioTest {
     }
 
     /**
-     * Test of depositarAporte method, of class AsociadoServicio: el saldo
-     * nuevo queda guardado en el archivo.
+     * Test of depositarAporte method, of class AsociadoServicio: el saldo nuevo
+     * queda guardado en el archivo.
      */
     @Test
     public void testDepositarAporte() throws Exception {

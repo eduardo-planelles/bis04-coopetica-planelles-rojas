@@ -13,6 +13,8 @@ import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
+ * Pestana de parametros: registra y modifica los limites de sobregiro y las
+ * tasas de las cuentas de ahorro y de los prestamos.
  *
  * @author Eduardo Planelles
  */
@@ -24,6 +26,8 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
 
     /**
      * Creates new form PanelParametros
+     *
+     * @param servicio servicio de parametros
      */
     public PanelParametros(ParametroServicio servicio) {
         this.servicio = servicio;
@@ -197,36 +201,71 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Agrega el limite de sobregiro digitado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAgregarLimiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarLimiteActionPerformed
         // TODO add your handling code here:
         agregar(Parametro.LIMITE_SOBREGIRO, txLimite, "Limite de sobregiro");
     }//GEN-LAST:event_btnAgregarLimiteActionPerformed
 
+    /**
+     * Agrega la tasa de interes compuesto digitada.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAgregarCompuestoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarCompuestoActionPerformed
         // TODO add your handling code here:
         agregar(Parametro.TASA_COMPUESTO, txTasaCompuesto, "Tasa anual interes compuesto");
     }//GEN-LAST:event_btnAgregarCompuestoActionPerformed
 
+    /**
+     * Agrega la tasa de interes simple digitada.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAgregarSimpleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarSimpleActionPerformed
         // TODO add your handling code here:
         agregar(Parametro.TASA_SIMPLE, txTasaSimple, "Tasa anual interes simple");
     }//GEN-LAST:event_btnAgregarSimpleActionPerformed
 
+    /**
+     * Limpia el formulario y quita la seleccion de la tabla.
+     *
+     * @param evt el evento del boton
+     */
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
         // TODO add your handling code here:
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    /**
+     * Agrega la tasa digitada para las cuentas de ahorro.
+     *
+     * @param evt el evento del boton
+     */
     private void btnAgregarAhorroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarAhorroActionPerformed
         // TODO add your handling code here:
         agregar(Parametro.TASA_AHORRO, txTasaAhorro, "Tasa anual cuenta de ahorro");
     }//GEN-LAST:event_btnAgregarAhorroActionPerformed
 
+    /**
+     * Pasa al formulario el valor escogido en la tabla para modificarlo.
+     *
+     * @param evt el evento de la tabla
+     */
     private void tableParametroMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tableParametroMouseClicked
         // TODO add your handling code here:
         seleccionar();
     }//GEN-LAST:event_tableParametroMouseClicked
 
+    /**
+     * Guarda los cambios del valor seleccionado.
+     *
+     * @param evt el evento del boton
+     */
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
         modificar();
@@ -254,6 +293,9 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
     private javax.swing.JTextField txTasaSimple;
     // End of variables declaration//GEN-END:variables
 
+    /**
+     * Carga la tabla con todos los parametros, agrupados por tipo.
+     */
     @Override
     public void cargar() {
         DefaultTableModel modelo = (DefaultTableModel) tableParametro.getModel();
@@ -284,6 +326,14 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Agrega un valor nuevo del tipo dado con lo digitado en el campo y el
+     * activo elegido.
+     *
+     * @param tipo el tipo de parametro
+     * @param campo el campo de texto con el valor
+     * @param nombre el nombre del campo para los mensajes de error
+     */
     private void agregar(String tipo, JTextField campo, String nombre) {
         try {
             double valor = Pantalla.leerNumero(campo.getText(), nombre);
@@ -299,6 +349,14 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Pasa la tasa digitada de porcentaje a decimal. El limite de sobregiro
+     * queda igual.
+     *
+     * @param tipo el tipo de parametro
+     * @param valor el valor digitado
+     * @return el valor como se guarda
+     */
     private double convertir(String tipo, double valor) {
         if (Parametro.LIMITE_SOBREGIRO.equals(tipo)) {
             return valor;
@@ -306,6 +364,12 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         return valor / 100;
     }
 
+    /**
+     * Devuelve el valor del parametro como porcentaje o como monto.
+     *
+     * @param p el parametro
+     * @return el valor con formato
+     */
     private String mostrarValor(Parametro p) {
         if (p.esTasa()) {
             return Pantalla.porcentaje(p.getValor());
@@ -313,6 +377,12 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         return Pantalla.monto(p.getValor());
     }
 
+    /**
+     * Devuelve el campo de texto que corresponde al tipo de parametro.
+     *
+     * @param tipo el tipo de parametro
+     * @return el campo de ese tipo
+     */
     private JTextField campoDe(String tipo) {
         if (Parametro.TASA_AHORRO.equals(tipo)) {
             return txTasaAhorro;
@@ -326,6 +396,10 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         return txLimite;
     }
 
+    /**
+     * Pasa al formulario el valor escogido en la tabla y deja habilitado solo
+     * su campo para modificarlo.
+     */
     private void seleccionar() {
         int fila = tableParametro.getSelectedRow();
         if (fila < 0 || fila >= filas.size()) {
@@ -347,6 +421,9 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         labelEstado.setText("Modificando " + seleccionado.getDescripcion() + ". Cambie el valor o el activo y presione Modificar.");
     }
 
+    /**
+     * Guarda el valor o el activo cambiado del parametro seleccionado.
+     */
     private void modificar() {
         if (seleccionado == null) {
             Pantalla.aviso(this, "Seleccione en la tabla el valor que desea modificar.");
@@ -371,6 +448,12 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         }
     }
 
+    /**
+     * Habilita todos los campos para agregar o, al modificar, solo el campo
+     * del tipo seleccionado y el boton Modificar.
+     *
+     * @param modificando true si se esta modificando un valor de la tabla
+     */
     private void editar(boolean modificando) {
         String tipo = "";
         if (modificando) {
@@ -387,6 +470,9 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         btnModificar.setEnabled(modificando);
     }
 
+    /**
+     * Borra los campos de valores y deja el activo en Si.
+     */
     private void limpiarCampos() {
         txLimite.setText("");
         txTasaAhorro.setText("");
@@ -395,6 +481,9 @@ public class PanelParametros extends javax.swing.JPanel implements Refrescable {
         cbActivo.setSelectedIndex(0);
     }
 
+    /**
+     * Limpia el formulario, quita la seleccion y vuelve a cargar la tabla.
+     */
     private void limpiar() {
         seleccionado = null;
         limpiarCampos();

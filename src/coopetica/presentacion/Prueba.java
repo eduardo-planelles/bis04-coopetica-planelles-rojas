@@ -22,11 +22,19 @@ import coopetica.modelo.Sucursal;
 import java.io.IOException;
 
 /**
+ * Prueba por consola de sucursales, asociados, aportes y prestamos, sin la
+ * ventana.
  *
  * @author Eduardo Planelles
  */
 public class Prueba {
 
+    /**
+     * Registra datos de ejemplo en los archivos y muestra en consola que las
+     * reglas rechazan los casos invalidos.
+     *
+     * @param args no se usan
+     */
     public static void main(String[] args) {
         try {
             GestorPersistencia.getInstancia().prepararArchivos();
