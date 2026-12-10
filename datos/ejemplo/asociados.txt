@@ -1,0 +1,18 @@
+118450236,1001,Juana Pereira Gomez,S01,500000.0
+109870345,1002,Carlos Mora Jimenez,S01,250000.0
+112340987,1003,Ana Lucia Vargas Solano,S01,1200000.0
+115670234,1004,Luis Diego Castro Rojas,S01,85000.0
+110230456,1005,Maria Fernanda Alvarado Chaves,S01,640000.0
+117890123,1006,Jorge Arturo Quesada Brenes,S01,30000.0
+401230567,1007,Jose Luis Perez Ugalde,S02,128500.0
+402340678,1008,Sofia Ramirez Arias,S02,975000.0
+403450789,1009,Andres Villalobos Mena,S02,410000.0
+404560890,1010,Valeria Herrera Campos,S02,52000.0
+114560321,1011,Daniel Navarro Salas,S04,1750000.0
+116780432,1012,Gabriela Solis Murillo,S04,320000.0
+111230543,1013,Ricardo Segura Picado,S04,0.0
+113450654,1014,Paola Jimenez Calderon,S04,890000.0
+205670765,1015,Esteban Rodriguez Alfaro,S05,215000.0
+206780876,1016,Natalia Cordero Vindas,S05,760000.0
+501230987,1017,Marco Antonio Leiva Obando,S06,145000.0
+502341098,1018,Karla Espinoza Gutierrez,S06,380000.0

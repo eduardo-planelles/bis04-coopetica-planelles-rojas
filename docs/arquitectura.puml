@@ -1,0 +1,85 @@
+@startuml arquitectura
+' Arquitectura por capas de CoopeTica: paquetes de src/coopetica, sus dependencias y los archivos de datos.
+' Vista de apoyo para el manual tecnico (seccion de arquitectura). El detalle de cada clase esta en modelo.puml.
+
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam BackgroundColor #ffffff
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1c2230
+skinparam TitleFontSize 18
+skinparam ArrowColor #5d6678
+skinparam ArrowFontColor #5d6678
+skinparam ArrowFontSize 12
+skinparam PackageBackgroundColor #f6f7f9
+skinparam PackageBorderColor #b8bec9
+skinparam ComponentBackgroundColor #e6f0ff
+skinparam ComponentBorderColor #2f6fde
+skinparam DatabaseBackgroundColor #e6f7ef
+skinparam DatabaseBorderColor #2f9e6a
+skinparam ActorBackgroundColor #fff4d6
+skinparam ActorBorderColor #b7791f
+skinparam NoteBackgroundColor #fffbea
+skinparam NoteBorderColor #b7791f
+skinparam LegendBackgroundColor #ffffff
+skinparam LegendBorderColor #b8bec9
+
+title CoopeTica R.L. - Arquitectura por capas
+
+actor "Persona usuaria\nde la cooperativa" as usuario
+
+package "coopetica.presentacion\n(ventanas Swing)" as presentacion {
+  component "FormPrincipal\n(JFrame con menu y pestanas)" as form
+  component "PanelSucursales | PanelAsociados\nPanelCuentas | PanelPrestamos\nPanelReportes | PanelParametros" as paneles
+  component "Pantalla\n(mensajes y formato)" as pantalla
+}
+
+package "coopetica.logica\n(reglas de negocio)" as logica {
+  component "SucursalServicio | AsociadoServicio\nCuentaServicio | PrestamoServicio\nParametroServicio | ReporteServicio" as servicios
+}
+
+package "coopetica.datos\n(persistencia en archivos de texto)" as datos {
+  component "GestorPersistencia\n<<Singleton>>" as gestor
+  component "SucursalArchivoDAO | AsociadoArchivoDAO\nCuentaArchivoDAO | PrestamoArchivoDAO\nParametrosArchivoDAO | ReporteArchivoDAO" as daos
+}
+
+package "coopetica.modelo\n(entidades del negocio)" as modelo {
+  component "Sucursal | Asociado | Parametro\nCuenta <|-- CuentaAhorro, CuentaCorriente\nPrestamo *-- Cuota\nTasaInteres <<Estrategia>>" as entidades
+}
+
+package "coopetica.excepciones" as excepciones {
+  component "CoopeTicaException\nMontoInvalidoException\nSaldoInsuficienteException\nPrestamoActivoException" as errores
+}
+
+database "Carpeta datos/\nsucursales.txt\nasociados.txt\ncuentas.txt\nprestamos.txt\ncuotas.txt\nparametros.txt" as archivos
+database "Reporte .txt\n(ubicacion elegida\ncon JFileChooser)" as reporte
+
+usuario --> form : usa
+form *-- paneles : crea las pestanas
+paneles ..> pantalla
+paneles --> servicios : llama
+servicios --> daos : lee y guarda
+servicios ..> entidades : crea y valida
+daos ..> entidades : convierte linea <-> objeto
+daos ..> gestor : pide la ruta
+gestor --> archivos : verifica y crea\nal arrancar (File)
+daos --> archivos : BufferedReader /\nBufferedWriter
+daos --> reporte : ReporteArchivoDAO
+entidades ..> errores : lanza
+servicios ..> errores : lanza
+paneles ..> errores : captura y muestra
+
+note right of logica
+  Las ventanas no leen archivos ni aplican reglas:
+  solo llaman a los servicios y muestran el resultado.
+  Asi la logica se prueba con JUnit sin abrir ventanas.
+end note
+
+legend right
+  Flecha continua: usa o conoce (asociacion)
+  Flecha punteada: dependencia de uso
+  Rombo negro: composicion
+endlegend
+
+@enduml

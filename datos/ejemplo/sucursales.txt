@@ -1,0 +1,6 @@
+S01,San Jose Central,SI
+S02,Heredia,SI
+S03,Cartago,NO
+S04,San Pedro de Montes de Oca,SI
+S05,Alajuela,SI
+S06,Liberia,SI

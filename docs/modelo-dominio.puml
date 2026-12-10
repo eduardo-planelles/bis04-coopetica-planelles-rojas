@@ -1,0 +1,191 @@
+@startuml modelo-dominio
+' Vista del modelo de dominio (paquetes modelo y excepciones) con sus relaciones y multiplicidades.
+' Vista de apoyo para el manual tecnico: muestra atributos y metodos de negocio.
+' La lista completa de metodos (getters, equals, hashCode, toString) esta en modelo.puml.
+
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam BackgroundColor #ffffff
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1c2230
+skinparam TitleFontSize 18
+skinparam ArrowColor #5d6678
+skinparam ArrowFontColor #5d6678
+skinparam ArrowFontSize 12
+skinparam ClassBackgroundColor #e6f0ff
+skinparam ClassBorderColor #2f6fde
+skinparam ClassHeaderBackgroundColor #e6f0ff
+skinparam PackageBackgroundColor #f6f7f9
+skinparam PackageBorderColor #b8bec9
+skinparam NoteBackgroundColor #fffbea
+skinparam NoteBorderColor #b7791f
+skinparam LegendBackgroundColor #ffffff
+skinparam LegendBorderColor #b8bec9
+skinparam classAttributeIconSize 0
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
+
+title CoopeTica R.L. - Modelo de dominio
+
+package "coopetica.modelo" {
+
+  class Sucursal {
+    - codigo : String {readOnly}
+    - nombre : String
+    - activo : boolean
+  }
+
+  class Asociado {
+    - cedula : String {readOnly}
+    - numeroAsociado : String {readOnly}
+    - nombre : String
+    - sucursal : Sucursal
+    - saldoAportes : double
+    + depositarAporte(monto : double) : void
+    + retirarAporte(monto : double) : void
+    + equals(otro : Object) : boolean
+  }
+
+  abstract class Cuenta {
+    - numero : String {readOnly}
+    - cedulaAsociado : String {readOnly}
+    - saldo : double
+    + depositar(monto : double) : void
+    + {abstract} retirar(monto : double) : boolean
+    + {abstract} getTipo() : String
+  }
+
+  class CuentaAhorro {
+    - tasaInteres : double {readOnly}
+    + calcularInteresMensual() : double
+    + retirar(monto : double) : boolean
+  }
+
+  class CuentaCorriente {
+    - limiteSobregiro : double {readOnly}
+    + retirar(monto : double) : boolean
+  }
+
+  class Prestamo {
+    - numero : String {readOnly}
+    - cedulaAsociado : String {readOnly}
+    - monto : double {readOnly}
+    - plazoMeses : int {readOnly}
+    - tasaAnual : double {readOnly}
+    - fechaSolicitud : LocalDate {readOnly}
+    - tipoInteres : TasaInteres {readOnly}
+    - estado : EstadoPrestamo
+    - cuotas : ArrayList<Cuota> {readOnly}
+    - generarCuotas() : void
+    + calcularMontoCuota() : double
+    + pagarCuota(numeroCuota : int) : void
+    + anular() : void
+    + activar() : void
+    + saldoPendiente() : double
+  }
+
+  class Cuota {
+    - numero : int {readOnly}
+    - monto : double {readOnly}
+    - fechaVencimiento : LocalDate {readOnly}
+    - estado : EstadoCuota
+    ~ marcarPagada() : void
+    ~ anular() : void
+    ~ reactivar() : void
+  }
+
+  enum EstadoPrestamo {
+    ACTIVO
+    PAGADO
+    ANULADO
+  }
+
+  enum EstadoCuota {
+    PENDIENTE
+    PAGADA
+    ANULADA
+  }
+
+  interface TasaInteres <<Estrategia>> {
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+    + getCodigo() : String
+  }
+
+  class InteresSimple {
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+  }
+
+  class InteresCompuesto {
+    + calcularTotal(monto : double, plazoMeses : int, tasaAnual : double) : double
+  }
+
+  class Parametro {
+    - tipo : String {readOnly}
+    - valor : double {readOnly}
+    - activo : boolean
+    + esTasa() : boolean
+    + {static} tipoDeTasa(tipoInteres : TasaInteres) : String
+  }
+}
+
+package "coopetica.excepciones" {
+  class CoopeTicaException
+  class MontoInvalidoException
+  class SaldoInsuficienteException
+  class PrestamoActivoException
+}
+
+' Generalizacion y realizacion
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaCorriente
+TasaInteres <|.. InteresSimple
+TasaInteres <|.. InteresCompuesto
+CoopeTicaException <|-- MontoInvalidoException
+CoopeTicaException <|-- SaldoInsuficienteException
+CoopeTicaException <|-- PrestamoActivoException
+
+' Composicion
+Prestamo "1" *-- "1..*" Cuota : cuotas >
+
+' Asociacion
+Asociado "0..*" --> "1" Sucursal : sucursal >
+Asociado "1" -- "0..*" Cuenta : cedulaAsociado
+Asociado "1" -- "0..*" Prestamo : cedulaAsociado
+Prestamo "0..*" --> "1" TasaInteres : tipoInteres >
+Prestamo --> "1" EstadoPrestamo : estado >
+Cuota --> "1" EstadoCuota : estado >
+
+' Dependencia
+Asociado ..> MontoInvalidoException : <<lanza>>
+Asociado ..> SaldoInsuficienteException : <<lanza>>
+Prestamo ..> CoopeTicaException : <<lanza>>
+Parametro ..> TasaInteres : <<usa>>
+
+note right of Prestamo
+  {a lo sumo 1 prestamo ACTIVO por asociado}
+  Lo hace cumplir PrestamoServicio.solicitar()
+  y activar() con PrestamoActivoException.
+  Si el prestamo se anula, sus cuotas
+  pendientes pasan a ANULADA.
+end note
+
+note bottom of Cuota
+  Composicion: el constructor de Cuota es de paquete
+  y solo Prestamo.generarCuotas() lo usa (una cuota
+  por mes del plazo); getCuotas() devuelve una copia.
+end note
+
+note left of Cuenta
+  Asociado - Cuenta y Asociado - Prestamo se
+  enlazan por la cedula (clave del archivo).
+end note
+
+legend right
+  La agregacion del sistema esta en la capa logica:
+  ReporteServicio o-- SucursalServicio, AsociadoServicio,
+  CuentaServicio y PrestamoServicio (ver modelo.puml).
+endlegend
+
+@enduml

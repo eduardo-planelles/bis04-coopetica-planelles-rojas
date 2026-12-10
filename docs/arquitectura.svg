@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" data-diagram-type="DESCRIPTION" style="width:1334px;height:1490px;background:#FFFFFF;" width="1334px" height="1490px" viewBox="0 0 1334 1490" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">        <?plantuml 1.2026.8?><defs/>
+    <g font-family="sans-serif" lengthAdjust="spacing">
+        <g class="title" data-source-line="27">
+            <text x="496.412" y="29.424" fill="#1C2230" font-size="18" textLength="334.459" font-weight="700" font-family="'Segoe UI'">CoopeTica R.L. - Arquitectura por capas</text>
+        </g><!--cluster presentacion-->
+        <g class="cluster" data-qualified-name="presentacion" id="ent0002" data-source-line="31">
+            <path d="M308,208.021 L447.426,208.021 A6,6 0 0 1 451.426,212.021 L458.426,248.603 L562,248.603 A4,4 0 0 1 566,252.603 L566,701.711 A4,4 0 0 1 562,705.711 L308,705.711 A4,4 0 0 1 304,701.711 L304,212.021 A4,4 0 0 1 308,208.021" style="stroke:#B8BEC9;stroke-width:1.5;" fill="#F6F7F9"/>
+            <line x1="304" y1="248.603" x2="458.426" y2="248.603" style="stroke:#B8BEC9;stroke-width:1.5;"/>
+            <text x="308" y="224.05" fill="#1C2230" font-size="13" textLength="141.426" font-weight="700" font-family="'Segoe UI'">coopetica.presentacion</text>
+            <text x="326.202" y="241.341" fill="#1C2230" font-size="13" textLength="105.022" font-weight="700" font-family="'Segoe UI'">(ventanas Swing)</text>
+        </g><!--cluster logica-->
+        <g class="cluster" data-qualified-name="logica" id="ent0006" data-source-line="37">
+            <path d="M602,555.481 L717.292,555.481 A6,6 0 0 1 721.292,559.481 L728.292,596.063 L905,596.063 A4,4 0 0 1 909,600.063 L909,718.351 A4,4 0 0 1 905,722.351 L602,722.351 A4,4 0 0 1 598,718.351 L598,559.481 A4,4 0 0 1 602,555.481" style="stroke:#B8BEC9;stroke-width:1.5;" fill="#F6F7F9"/>
+            <line x1="598" y1="596.063" x2="728.292" y2="596.063" style="stroke:#B8BEC9;stroke-width:1.5;"/>
+            <text x="610.966" y="571.51" fill="#1C2230" font-size="13" textLength="99.36" font-weight="700" font-family="'Segoe UI'">coopetica.logica</text>
+            <text x="602" y="588.801" fill="#1C2230" font-size="13" textLength="117.292" font-weight="700" font-family="'Segoe UI'">(reglas de negocio)</text>
+        </g><!--cluster datos-->
+        <g class="cluster" data-qualified-name="datos" id="ent0008" data-source-line="41">
+            <path d="M10,779.351 L217.13,779.351 A6,6 0 0 1 221.13,783.351 L228.13,819.933 L336,819.933 A4,4 0 0 1 340,823.933 L340,1124.101 A4,4 0 0 1 336,1128.101 L10,1128.101 A4,4 0 0 1 6,1124.101 L6,783.351 A4,4 0 0 1 10,779.351" style="stroke:#B8BEC9;stroke-width:1.5;" fill="#F6F7F9"/>
+            <line x1="6" y1="819.933" x2="228.13" y2="819.933" style="stroke:#B8BEC9;stroke-width:1.5;"/>
+            <text x="66.31" y="795.38" fill="#1C2230" font-size="13" textLength="96.51" font-weight="700" font-family="'Segoe UI'">coopetica.datos</text>
+            <text x="10" y="812.671" fill="#1C2230" font-size="13" textLength="209.13" font-weight="700" font-family="'Segoe UI'">(persistencia en archivos de texto)</text>
+        </g><!--cluster modelo-->
+        <g class="cluster" data-qualified-name="modelo" id="ent0011" data-source-line="46">
+            <path d="M511,977.231 L652.819,977.231 A6,6 0 0 1 656.819,981.231 L663.819,1017.813 L825,1017.813 A4,4 0 0 1 829,1021.813 L829,1141.391 A4,4 0 0 1 825,1145.391 L511,1145.391 A4,4 0 0 1 507,1141.391 L507,981.231 A4,4 0 0 1 511,977.231" style="stroke:#B8BEC9;stroke-width:1.5;" fill="#F6F7F9"/>
+            <line x1="507" y1="1017.813" x2="663.819" y2="1017.813" style="stroke:#B8BEC9;stroke-width:1.5;"/>
+            <text x="528.25" y="993.26" fill="#1C2230" font-size="13" textLength="109.319" font-weight="700" font-family="'Segoe UI'">coopetica.modelo</text>
+            <text x="511" y="1010.551" fill="#1C2230" font-size="13" textLength="143.819" font-weight="700" font-family="'Segoe UI'">(entidades del negocio)</text>
+        </g><!--cluster excepciones-->
+        <g class="cluster" data-qualified-name="excepciones" id="ent0013" data-source-line="50">
+            <path d="M758,1213.831 L892.786,1213.831 A6,6 0 0 1 896.786,1217.831 L903.786,1237.122 L974,1237.122 A4,4 0 0 1 978,1241.122 L978,1360.991 A4,4 0 0 1 974,1364.991 L758,1364.991 A4,4 0 0 1 754,1360.991 L754,1217.831 A4,4 0 0 1 758,1213.831" style="stroke:#B8BEC9;stroke-width:1.5;" fill="#F6F7F9"/>
+            <line x1="754" y1="1237.122" x2="903.786" y2="1237.122" style="stroke:#B8BEC9;stroke-width:1.5;"/>
+            <text x="758" y="1229.86" fill="#1C2230" font-size="13" textLength="136.786" font-weight="700" font-family="'Segoe UI'">coopetica.excepciones</text>
+        </g><!--entity form-->
+        <g class="entity" data-qualified-name="presentacion.form" id="ent0003" data-source-line="32">
+            <rect x="328.68" y="261.021" width="212.65" height="64.582" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="521.33" y="266.021" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="519.33" y="268.021" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="519.33" y="272.021" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="343.68" y="295.05" fill="#1C2230" font-size="13" textLength="78.546" font-family="'Segoe UI'">FormPrincipal</text>
+            <text x="343.68" y="312.341" fill="#1C2230" font-size="13" textLength="172.65" font-family="'Segoe UI'">(JFrame con menu y pestanas)</text>
+        </g><!--entity paneles-->
+        <g class="entity" data-qualified-name="presentacion.paneles" id="ent0004" data-source-line="33">
+            <rect x="319.78" y="402.611" width="230.442" height="81.873" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="530.222" y="407.611" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="528.222" y="409.611" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="528.222" y="413.611" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="334.78" y="436.64" fill="#1C2230" font-size="13" textLength="190.442" font-family="'Segoe UI'">PanelSucursales | PanelAsociados</text>
+            <text x="334.78" y="453.931" fill="#1C2230" font-size="13" textLength="178.191" font-family="'Segoe UI'">PanelCuentas | PanelPrestamos</text>
+            <text x="334.78" y="471.222" fill="#1C2230" font-size="13" textLength="188.786" font-family="'Segoe UI'">PanelReportes | PanelParametros</text>
+        </g><!--entity pantalla-->
+        <g class="entity" data-qualified-name="presentacion.pantalla" id="ent0005" data-source-line="34">
+            <rect x="354.88" y="625.121" width="160.244" height="64.582" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="495.124" y="630.121" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="493.124" y="632.121" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="493.124" y="636.121" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="369.88" y="659.15" fill="#1C2230" font-size="13" textLength="45.183" font-family="'Segoe UI'">Pantalla</text>
+            <text x="369.88" y="676.441" fill="#1C2230" font-size="13" textLength="120.244" font-family="'Segoe UI'">(mensajes y formato)</text>
+        </g><!--entity servicios-->
+        <g class="entity" data-qualified-name="logica.servicios" id="ent0007" data-source-line="38">
+            <rect x="621.95" y="616.481" width="244.096" height="81.873" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="846.046" y="621.481" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="844.046" y="623.481" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="844.046" y="627.481" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="636.95" y="650.51" fill="#1C2230" font-size="13" textLength="198.955" font-family="'Segoe UI'">SucursalServicio | AsociadoServicio</text>
+            <text x="636.95" y="667.801" fill="#1C2230" font-size="13" textLength="193.502" font-family="'Segoe UI'">CuentaServicio | PrestamoServicio</text>
+            <text x="636.95" y="685.092" fill="#1C2230" font-size="13" textLength="204.096" font-family="'Segoe UI'">ParametroServicio | ReporteServicio</text>
+        </g><!--entity gestor-->
+        <g class="entity" data-qualified-name="datos.gestor" id="ent0009" data-source-line="42">
+            <rect x="21.56" y="1047.521" width="144.882" height="64.582" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="146.442" y="1052.521" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="144.442" y="1054.521" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="144.442" y="1058.521" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="36.56" y="1081.55" fill="#1C2230" font-size="13" textLength="104.882" font-family="'Segoe UI'">GestorPersistencia</text>
+            <text x="36.56" y="1098.841" fill="#1C2230" font-size="13" textLength="67.545" font-family="'Segoe UI'">«Singleton»</text>
+        </g><!--entity daos-->
+        <g class="entity" data-qualified-name="datos.daos" id="ent0010" data-source-line="43">
+            <rect x="22" y="832.351" width="301.993" height="81.873" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="303.993" y="837.351" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="301.993" y="839.351" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="301.993" y="843.351" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="37" y="866.38" fill="#1C2230" font-size="13" textLength="251.335" font-family="'Segoe UI'">SucursalArchivoDAO | AsociadoArchivoDAO</text>
+            <text x="37" y="883.671" fill="#1C2230" font-size="13" textLength="245.883" font-family="'Segoe UI'">CuentaArchivoDAO | PrestamoArchivoDAO</text>
+            <text x="37" y="900.962" fill="#1C2230" font-size="13" textLength="261.993" font-family="'Segoe UI'">ParametrosArchivoDAO | ReporteArchivoDAO</text>
+        </g><!--entity entidades-->
+        <g class="entity" data-qualified-name="modelo.entidades" id="ent0012" data-source-line="47">
+            <rect x="522.56" y="1030.231" width="290.872" height="99.164" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="793.432" y="1035.231" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="791.432" y="1037.231" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="791.432" y="1041.231" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="537.56" y="1064.26" fill="#1C2230" font-size="13" textLength="180.013" font-family="'Segoe UI'">Sucursal | Asociado | Parametro</text>
+            <text x="537.56" y="1081.551" fill="#1C2230" font-size="13" textLength="250.872" font-family="'Segoe UI'">Cuenta &lt;|-- CuentaAhorro, CuentaCorriente</text>
+            <text x="537.56" y="1098.842" fill="#1C2230" font-size="13" textLength="110.932" font-family="'Segoe UI'">Prestamo *-- Cuota</text>
+            <text x="537.56" y="1116.133" fill="#1C2230" font-size="13" textLength="137.376" font-family="'Segoe UI'">TasaInteres «Estrategia»</text>
+        </g><!--entity errores-->
+        <g class="entity" data-qualified-name="excepciones.errores" id="ent0014" data-source-line="51">
+            <rect x="769.56" y="1249.831" width="192.877" height="99.164" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;" rx="4" ry="4"/>
+            <rect x="942.437" y="1254.831" width="15" height="10" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="940.437" y="1256.831" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <rect x="940.437" y="1260.831" width="4" height="2" fill="#E6F0FF" style="stroke:#2F6FDE;stroke-width:0.5;"/>
+            <text x="784.56" y="1283.86" fill="#1C2230" font-size="13" textLength="115.819" font-family="'Segoe UI'">CoopeTicaException</text>
+            <text x="784.56" y="1301.151" fill="#1C2230" font-size="13" textLength="139.414" font-family="'Segoe UI'">MontoInvalidoException</text>
+            <text x="784.56" y="1318.442" fill="#1C2230" font-size="13" textLength="152.877" font-family="'Segoe UI'">SaldoInsuficienteException</text>
+            <text x="784.56" y="1335.733" fill="#1C2230" font-size="13" textLength="145.253" font-family="'Segoe UI'">PrestamoActivoException</text>
+        </g><!--entity usuario-->
+        <g class="entity" data-qualified-name="usuario" id="ent0001" data-source-line="29">
+            <ellipse cx="435.004" cy="58.941" rx="8" ry="8" fill="#FFF4D6" style="stroke:#B7791F;stroke-width:0.5;"/>
+            <path d="M435.004,66.941 L435.004,93.941 M422.004,74.941 L448.004,74.941 M435.004,93.941 L422.004,108.941 M435.004,93.941 L448.004,108.941" style="stroke:#B7791F;stroke-width:0.5;" fill="none"/>
+            <text x="385.73" y="124.47" fill="#1C2230" font-size="13" textLength="90.391" font-family="'Segoe UI'">Persona usuaria</text>
+            <text x="385.73" y="141.761" fill="#1C2230" font-size="13" textLength="98.547" font-family="'Segoe UI'">de la cooperativa</text>
+        </g><!--entity archivos-->
+        <g class="entity" data-qualified-name="archivos" id="ent0015" data-source-line="54">
+            <path d="M112.46,1234.391 C112.46,1224.391 164.999,1224.391 164.999,1224.391 C164.999,1224.391 217.538,1224.391 217.538,1234.391 L217.538,1364.429 C217.538,1374.429 164.999,1374.429 164.999,1374.429 C164.999,1374.429 112.46,1374.429 112.46,1364.429 L112.46,1234.391" style="stroke:#2F9E6A;stroke-width:0.5;" fill="#E6F7EF"/>
+            <path d="M112.46,1234.391 C112.46,1244.391 164.999,1244.391 164.999,1244.391 C164.999,1244.391 217.538,1244.391 217.538,1234.391" style="stroke:#2F9E6A;stroke-width:0.5;" fill="none"/>
+            <text x="122.46" y="1262.42" fill="#1C2230" font-size="13" textLength="85.078" font-family="'Segoe UI'">Carpeta datos/</text>
+            <text x="122.46" y="1279.711" fill="#1C2230" font-size="13" textLength="75.943" font-family="'Segoe UI'">sucursales.txt</text>
+            <text x="122.46" y="1297.002" fill="#1C2230" font-size="13" textLength="73.899" font-family="'Segoe UI'">asociados.txt</text>
+            <text x="122.46" y="1314.293" fill="#1C2230" font-size="13" textLength="61.648" font-family="'Segoe UI'">cuentas.txt</text>
+            <text x="122.46" y="1331.584" fill="#1C2230" font-size="13" textLength="77.422" font-family="'Segoe UI'">prestamos.txt</text>
+            <text x="122.46" y="1348.875" fill="#1C2230" font-size="13" textLength="55.11" font-family="'Segoe UI'">cuotas.txt</text>
+            <text x="122.46" y="1366.166" fill="#1C2230" font-size="13" textLength="83.04" font-family="'Segoe UI'">parametros.txt</text>
+        </g><!--entity reporte-->
+        <g class="entity" data-qualified-name="reporte" id="ent0016" data-source-line="55">
+            <path d="M362.9,1049.371 C362.9,1039.371 424.998,1039.371 424.998,1039.371 C424.998,1039.371 487.097,1039.371 487.097,1049.371 L487.097,1110.244 C487.097,1120.244 424.998,1120.244 424.998,1120.244 C424.998,1120.244 362.9,1120.244 362.9,1110.244 L362.9,1049.371" style="stroke:#2F9E6A;stroke-width:0.5;" fill="#E6F7EF"/>
+            <path d="M362.9,1049.371 C362.9,1059.371 424.998,1059.371 424.998,1059.371 C424.998,1059.371 487.097,1059.371 487.097,1049.371" style="stroke:#2F9E6A;stroke-width:0.5;" fill="none"/>
+            <text x="372.9" y="1077.4" fill="#1C2230" font-size="13" textLength="66.714" font-family="'Segoe UI'">Reporte .txt</text>
+            <text x="372.9" y="1094.691" fill="#1C2230" font-size="13" textLength="104.197" font-family="'Segoe UI'">(ubicacion elegida</text>
+            <text x="372.9" y="1111.982" fill="#1C2230" font-size="13" textLength="100.02" font-family="'Segoe UI'">con JFileChooser)</text>
+        </g>
+        <g class="entity" data-qualified-name="GMN31" id="ent0032" data-source-line="73">
+            <path d="M1006.71,630.481 L1006.71,684.354 A4,4 0 0 0 1010.71,688.354 L1315.283,688.354 A4,4 0 0 0 1319.283,684.354 L1319.283,636.481 L1309.283,626.481 L1010.71,626.481 A4,4 0 0 0 1006.71,630.481" style="stroke:#B7791F;stroke-width:0.5;" fill="#FFFBEA"/>
+            <path d="M1309.283,626.481 L1309.283,634.481 A2,2 0 0 0 1311.283,636.481 L1319.283,636.481 L1309.283,626.481" style="stroke:#B7791F;stroke-width:1;" fill="#FFFBEA"/>
+            <text x="1012.71" y="645.51" fill="#1C2230" font-size="13" textLength="268.252" font-family="'Segoe UI'">Las ventanas no leen archivos ni aplican reglas:</text>
+            <text x="1012.71" y="662.801" fill="#1C2230" font-size="13" textLength="288.311" font-family="'Segoe UI'">solo llaman a los servicios y muestran el resultado.</text>
+            <text x="1012.71" y="680.092" fill="#1C2230" font-size="13" textLength="291.573" font-family="'Segoe UI'">Asi la logica se prueba con JUnit sin abrir ventanas.</text>
+        </g><!--link usuario to form-->
+        <g class="link" data-entity-1="ent0001" data-entity-2="ent0003" id="lnk17" data-source-line="57" data-link-type="dependency">
+            <path d="M435,145.101 C435,180.781 435,224.151 435,255.541" style="stroke:#5D6678;stroke-width:1;" fill="none" id="usuario-to-form"/>
+            <polygon points="435,260.541,439,251.541,435,255.541,431,251.541,435,260.541" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="436" y="188.971" fill="#5D6678" font-size="12" textLength="17.988" font-family="'Segoe UI'">usa</text>
+        </g><!--reverse link form to paneles-->
+        <g class="link" data-entity-1="ent0003" data-entity-2="ent0004" id="lnk18" data-source-line="58" data-link-type="composition">
+            <path d="M435,337.751 C435,360.021 435,378.081 435,402.121" style="stroke:#5D6678;stroke-width:1;" fill="none" id="form-backto-paneles"/>
+            <polygon points="435,325.751,431,331.751,435,337.751,439,331.751,435,325.751" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="436" y="369.561" fill="#5D6678" font-size="12" textLength="89.355" font-family="'Segoe UI'">crea las pestanas</text>
+        </g><!--link paneles to pantalla-->
+        <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" id="lnk19" data-source-line="59" data-link-type="dependency">
+            <path d="M435,484.891 C435,525.591 435,582.591 435,619.841" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="paneles-to-pantalla"/>
+            <polygon points="435,624.841,439,615.841,435,619.841,431,615.841,435,624.841" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+        </g><!--link paneles to servicios-->
+        <g class="link" data-entity-1="ent0004" data-entity-2="ent0007" id="lnk20" data-source-line="60" data-link-type="dependency">
+            <path d="M493.85,484.891 C548.74,522.531 626.076,575.564 680.986,613.214" style="stroke:#5D6678;stroke-width:1;" fill="none" id="paneles-to-servicios"/>
+            <polygon points="685.11,616.041,679.949,607.653,680.986,613.214,675.425,614.251,685.11,616.041" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="553.74" y="528.431" fill="#5D6678" font-size="12" textLength="28.359" font-family="'Segoe UI'">llama</text>
+        </g><!--link servicios to daos-->
+        <g class="link" data-entity-1="ent0007" data-entity-2="ent0010" id="lnk21" data-source-line="61" data-link-type="dependency">
+            <path d="M658.68,698.681 C629.53,711.911 596.57,726.311 566,738.351 C478.65,772.761 383.205,805.284 305.845,830.454" style="stroke:#5D6678;stroke-width:1;" fill="none" id="servicios-to-daos"/>
+            <polygon points="301.09,832.001,310.886,833.021,305.845,830.454,308.411,825.413,301.09,832.001" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="546.18" y="760.301" fill="#5D6678" font-size="12" textLength="65.145" font-family="'Segoe UI'">lee y guarda</text>
+        </g><!--link servicios to entidades-->
+        <g class="link" data-entity-1="ent0007" data-entity-2="ent0012" id="lnk22" data-source-line="62" data-link-type="dependency">
+            <path d="M736.71,698.721 C722.69,776.301 692.879,941.181 677.719,1025.041" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="servicios-to-entidades"/>
+            <polygon points="676.83,1029.961,682.367,1021.817,677.719,1025.041,674.495,1020.393,676.83,1029.961" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="724.16" y="878.741" fill="#5D6678" font-size="12" textLength="65.314" font-family="'Segoe UI'">crea y valida</text>
+        </g><!--link daos to entidades-->
+        <g class="link" data-entity-1="ent0010" data-entity-2="ent0012" id="lnk23" data-source-line="63" data-link-type="dependency">
+            <path d="M324.15,902.981 C382.8,917.781 449.16,939.201 505,969.231 C538.04,986.991 568.679,1006.86 597.559,1027.01" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="daos-to-entidades"/>
+            <polygon points="601.66,1029.871,596.568,1021.441,597.559,1027.01,591.99,1028.002,601.66,1029.871" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="489.5" y="958.181" fill="#5D6678" font-size="12" textLength="139.236" font-family="'Segoe UI'">convierte linea &lt;-> objeto</text>
+        </g><!--link daos to gestor-->
+        <g class="link" data-entity-1="ent0010" data-entity-2="ent0009" id="lnk24" data-source-line="64" data-link-type="dependency">
+            <path d="M157.39,914.701 C142.37,953.581 121.772,1006.907 108.012,1042.527" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="daos-to-gestor"/>
+            <polygon points="106.21,1047.191,113.184,1040.237,108.012,1042.527,105.722,1037.355,106.21,1047.191" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="146.19" y="958.181" fill="#5D6678" font-size="12" textLength="60.023" font-family="'Segoe UI'">pide la ruta</text>
+        </g><!--link gestor to archivos-->
+        <g class="link" data-entity-1="ent0009" data-entity-2="ent0015" id="lnk25" data-source-line="65" data-link-type="dependency">
+            <path d="M101.71,1112.401 C107.53,1135.331 116.02,1167.001 125,1194.391 C128.16,1204.041 129.982,1209.42 133.632,1219.33" style="stroke:#5D6678;stroke-width:1;" fill="none" id="gestor-to-archivos"/>
+            <polygon points="135.36,1224.021,136.003,1214.194,133.632,1219.33,128.496,1216.958,135.36,1224.021" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="132.026" y="1175.341" fill="#5D6678" font-size="12" textLength="71.889" font-family="'Segoe UI'">verifica y crea</text>
+            <text x="126" y="1191.302" fill="#5D6678" font-size="12" textLength="83.941" font-family="'Segoe UI'">al arrancar (File)</text>
+        </g><!--link daos to archivos-->
+        <g class="link" data-entity-1="ent0010" data-entity-2="ent0015" id="lnk26" data-source-line="66" data-link-type="dependency">
+            <path d="M201.36,914.461 C206.57,923.821 211.23,934.041 214,944.231 C243.13,1051.521 238.28,1085.891 214,1194.391 C211.8,1204.231 210.372,1209.571 206.592,1219.291" style="stroke:#5D6678;stroke-width:1;" fill="none" id="daos-to-archivos"/>
+            <polygon points="204.78,1223.951,211.77,1217.013,206.592,1219.291,204.314,1214.114,204.78,1223.951" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="235.07" y="1077.261" fill="#5D6678" font-size="12" textLength="90.006" font-family="'Segoe UI'">BufferedReader /</text>
+            <text x="241.187" y="1093.222" fill="#5D6678" font-size="12" textLength="77.771" font-family="'Segoe UI'">BufferedWriter</text>
+        </g><!--link daos to reporte-->
+        <g class="link" data-entity-1="ent0010" data-entity-2="ent0016" id="lnk27" data-source-line="67" data-link-type="dependency">
+            <path d="M258.8,914.621 C286.27,929.671 315.8,948.261 340,969.231 C363.2,989.331 381.538,1012.478 396.948,1034.778" style="stroke:#5D6678;stroke-width:1;" fill="none" id="daos-to-reporte"/>
+            <polygon points="399.79,1038.891,397.964,1029.213,396.948,1034.778,391.383,1033.761,399.79,1038.891" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="329.01" y="958.181" fill="#5D6678" font-size="12" textLength="107.186" font-family="'Segoe UI'">ReporteArchivoDAO</text>
+        </g><!--link entidades to errores-->
+        <g class="link" data-entity-1="ent0012" data-entity-2="ent0014" id="lnk28" data-source-line="68" data-link-type="dependency">
+            <path d="M712.44,1129.641 C744.93,1165.351 785.465,1209.903 818.005,1245.663" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="entidades-to-errores"/>
+            <polygon points="821.37,1249.361,818.271,1240.013,818.005,1245.663,812.354,1245.397,821.37,1249.361" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="768" y="1183.341" fill="#5D6678" font-size="12" textLength="27.334" font-family="'Segoe UI'">lanza</text>
+        </g><!--link servicios to errores-->
+        <g class="link" data-entity-1="ent0007" data-entity-2="ent0014" id="lnk29" data-source-line="69" data-link-type="dependency">
+            <path d="M766.85,698.821 C777.82,719.851 790.24,746.341 798,771.351 C850.81,941.651 862.501,1150.183 865.121,1244.633" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="servicios-to-errores"/>
+            <polygon points="865.26,1249.631,869.009,1240.524,865.121,1244.633,861.012,1240.746,865.26,1249.631" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="840.45" y="958.181" fill="#5D6678" font-size="12" textLength="27.334" font-family="'Segoe UI'">lanza</text>
+        </g><!--link paneles to errores-->
+        <g class="link" data-entity-1="ent0004" data-entity-2="ent0014" id="lnk30" data-source-line="70" data-link-type="dependency">
+            <path d="M550.57,453.831 C675.53,466.161 863.98,492.091 917,539.481 C957.64,575.811 954,601.901 954,656.421 C954,656.421 954,656.421 954,1080.811 C954,1142.341 925.915,1202.682 900.805,1245.362" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="paneles-to-errores"/>
+            <polygon points="898.27,1249.671,906.281,1243.943,900.805,1245.362,899.386,1239.886,898.27,1249.671" fill="#5D6678" style="stroke:#5D6678;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/>
+            <text x="955" y="878.741" fill="#5D6678" font-size="12" textLength="95.057" font-family="'Segoe UI'">captura y muestra</text>
+        </g><!--link logica to GMN31-->
+        <g class="link" data-entity-1="ent0006" data-entity-2="ent0032" id="lnk33" data-source-line="73" data-link-type="association">
+            <path d="M909.123,657.421 C909.396,657.421 909.668,657.421 909.94,657.421 C910.485,657.421 911.03,657.421 911.575,657.421 C912.664,657.421 913.753,657.421 914.843,657.421 C919.201,657.421 923.559,657.421 927.917,657.421 C936.633,657.421 945.349,657.421 954.065,657.421 C971.498,657.421 988.93,657.421 1006.36,657.421" style="stroke:#5D6678;stroke-width:1;stroke-dasharray:7,7;" fill="none" id="logica-GMN31"/>
+        </g>
+        <g class="legend" data-source-line="78">
+            <rect x="1043.863" y="1405.429" width="271.42" height="65.863" fill="none" style="stroke:#B8BEC9;stroke-width:1;" rx="4" ry="4"/>
+            <text x="1048.863" y="1425.536" fill="#1C2230" font-size="14" textLength="261.42" font-family="'Segoe UI'">Flecha continua: usa o conoce (asociacion)</text>
+            <text x="1048.863" y="1444.157" fill="#1C2230" font-size="14" textLength="233.208" font-family="'Segoe UI'">Flecha punteada: dependencia de uso</text>
+            <text x="1048.863" y="1462.778" fill="#1C2230" font-size="14" textLength="170.81" font-family="'Segoe UI'">Rombo negro: composicion</text>
+        </g>        <?plantuml-src XLTDSnGt4BtFh-Xo3jWfl819R72vN6KCJfaYPCiBoMKlsfcUjK0h3P9cmOJyzpn9yw7rhXCkhBfVj_hpQVo8BkoNLdekVMi5DSPIAHhXg6AwDARX3x8KfzI8BorxZc9dooTbK7ce7fDhWxHXNR4k9IplI1b7mfQtScsYHIMySPFY4VqfdHT18XfpP-0LLxAYbT2jK8GWj2mDxJikIsbq16RH7KpeZOBG2wKuA4jH2IgLS4mS7BEcbQbOcKdJhjIaADndgSCbAtAteZ9VfLvIBPJZJ6DDgwjBOpLRUf79Nudoyx9JAfJbfph-on0Lrw9L_ife_rwicFPcl3HC7w_tTeDcyZlJi-UxbTqbpygZe-TFCyW7wHMFrdc45zQQhvtThzNnyScMCdFyC20vFifKKwGkbhnTWUFwf7wv0sXinRO3BLuikCn1bsRL6CtQR_dZu_hfHaL7QExn2FTMUSjU2oyMwFekXoTSxq9k-dl9no8lHUcDtTNlNwhZBTX6hYSdBv_bzxqtddSvMh2uZ_fFF-zuYONw_n7iS3lgN_WmEECEqytatOGE7rZteX0XETgRidL62sfTAwmKSsmrAInPS6E5bsknHzZnf3P5qQG9eBs14IQDPOSMYh32Sxs_3hyrR6PX_GwYUGwXlmk2_wxnj7Tbx6fg9RYa4GhsRwziMAuIo1Nh5lJIX6M7n-Ih1dxJmrHeLhEsRAqJ2fprWwBamXdmKsNSNCVpPHj26DHJ6zok1lKDepf-D9-6WhEtngKKWepTris1d52sVSJgn2SET1WY10CUz7OHKlopitZABF4Vx2qlLQ9X3LP1eP9vqj-lMP_iZErQ0ekO-snxqLodV3D8d_486NBCK5qTUacCmdK7zq0MaV2H16R6WVBZmn3OENyKF7_hQnBXztFw3S4PEyqypFNPsGmpfDWRVNuUJPSHjRiQ5-csrnT_PFKOXNr5Dc1zJNBOsFaDQ5UOKTRbyc1Lqjk4ik1MMOagFgTgixy9yr1_ippYM7PnzPdGsO_3G-gokZKW-CVT2U-RbVZ1oARBa7wEMEDHrm_2YMjeeQApipVEOzLvAKLNv27U1nBZRoKtOPSvxKPslf_9m4Tl0iP7YlWTZv2vrckXP6Ko-Koe2dBNrfYr47oc6_fKWfD6etGz4hSfsAhZVrmiBA8LQTQUpE6rvuU9_-Rde9EE7TAnJEIG3arF3RtEZAfXDi8vNjyFUNPvDogKRFRR1GeGkGyKiaHfuHE7jrTIyUMjCLYlD0qssHL5nxTqU7WUwOHEGS6YY3z37pisWhYqB2WmHy-IHQ-RJCv7zkc5mU6mpJ27ReMdQf04VHZfe686cIqHI9KZWjjneBi0xYXsKnJHTWjYz5foA8YI6kWpN68Mdx3M8pujDi2DJ4-GRRqeEcc8Qk2IKrgpbNMWnRjuEvgfeBP2byBIVgZgGN9yp-vLMzUO-Ug64PWbJ4Kl-SlYZRIZKTS8s6njVJ5c5lDCmnVg9VJthKBTq-Qz6NLuakFpV4UhbiCo5eN69mDPkRprPEhk5S1clKEZXmTMcz2ZZ6Mrn8Us0b9JUavEOUBmcP3Q36JyL1z372uCamaRXuzJxCG4PXTEXYvqxm-6kh4jBqHybzz-rDAJat2uiD8E4KrGcuf2w4MXufTAIW7khXINjz7QItpynt4c4ywcPDfFsnXMv604Doqu09_yf_dV6-4fQPq1wiQi5YQmgJMdYN9So4g78DBjnRy0?></g>
+</svg>
